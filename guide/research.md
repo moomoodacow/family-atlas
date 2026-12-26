@@ -35,7 +35,7 @@ A parent link needs its own evidence. A birth date does not prove a parent. Cite
 - **One person can stand behind two records.** If the same daughter filled in the death certificate and the obituary, her mistake is in both.
 - **An online tree is a lead.** Its attached records can be excellent. Its conclusions are somebody's guess until you have checked them.
 - **Printed abstracts drop lines and misread names.** Go to the original when it matters.
-- **A search with no result is not proof of absence.** The page may be missing, the film restricted, the name misread. Log exactly which collection, years and images you searched.
+- **A search with no result is not proof of absence.** The page may be missing, the film restricted, the name misread. Log exactly which collection, years, images and spellings you tried. A page that would not load, or that asked for a sign-in, is not a blank: log it as not searched.
 - **Living near each other is not kinship.** Neither is the same ship, the same lodging house or the same graveyard. Each is a reason to look.
 
 ### Two people of one name
@@ -64,16 +64,18 @@ A birthplace that changes from census to census stays with each census. Do not p
 1. **Two people with one name, merged.** The most common error in family history. Towns were full of cousins named after the same grandfather. Build a small table of every man of that name in the county: wife, land, trade, neighbors, death. If your ancestor signs a deed in 1790 and the other one was buried in 1788, you know. Keep the losing candidate in the atlas as a source, so that nobody joins them again.
 2. **A mother who is really a second wife.** Check the children's ages against the marriage date.
 3. **Believing a crossing story.** Find the ship or say that you have not.
-4. **Trusting the spelling.** Clerks wrote what they heard. Search by first name, town and year, and leave the last name out.
-5. **Trusting ages.** A census age is within two or three years on a good day.
-6. **"Junior" and "senior".** They often meant the younger and the older man in town, not father and son. "Cousin", "brother" and "in-law" were loose too.
-7. **Old dates.** In England and its colonies the year began on 25 March until 1752, so February 1700 may be written 1699 or 1699/1700. Quakers numbered the months, and before 1752 their first month was March.
-8. **Borders that moved.** A birthplace of "Prussia" or "Austria" may be in Poland today. Counties split. Find the parish, then who kept its books in that year.
-9. **Famous relatives and coats of arms.** Both are usually wishful. Treat a royal or Mayflower line like any other: one link at a time.
+4. **Believing a blank.** A search site can accept your filter, ignore it and return a clean "no results". A blank is worth nothing until the same search, with the same filters, has found a record you know is there.
+5. **Trusting the spelling.** Clerks wrote what they heard. Search by first name, town and year, and leave the last name out.
+6. **Trusting ages.** A census age is within two or three years on a good day.
+7. **"Junior" and "senior".** They often meant the younger and the older man in town, not father and son. "Cousin", "brother" and "in-law" were loose too.
+8. **Old dates.** In England and its colonies the year began on 25 March until 1752, so February 1700 may be written 1699 or 1699/1700. Quakers numbered the months, and before 1752 their first month was March.
+9. **Borders that moved.** A birthplace of "Prussia" or "Austria" may be in Poland today. Counties split. Find the parish, then who kept its books in that year.
+10. **Famous relatives and coats of arms.** Both are usually wishful. Treat a royal or Mayflower line like any other: one link at a time.
 
 ## Ways past a wall
 
 - **Research everyone around them.** Brothers, sisters, witnesses, godparents, neighbors, the lodger. A sister's obituary may name the mother that your ancestor's never did. Keep the useful ones in the atlas as `relatives` of the person they stood beside.
+- **Read the paper of the town they left.** Small-town papers printed the deaths, visits and marriages of people who had moved away, often naming the new city and the relatives at both ends. When the city's own papers are silent, look there.
 - **Search by address, not by name.** When the index has mangled the name, find the street in the census. Cities renumbered their houses, so look for a conversion table before you decide that they moved.
 - **Follow the money and the land.** Deeds and wills name wives, children and sons-in-law before anyone kept vital records.
 - **Search full text, not names.** Try FamilySearch full text and archive.org with an odd word: the ship, the farm, the trade, the street.
@@ -107,7 +109,7 @@ It can settle an unknown father, and it can tell someone living a thing they nev
 `research/log.md`, newest at the top, one row each:
 
 ```text
-| 2026-12-26 | Who were Anna's parents? | FamilySearch, Lowell marriages 1890-1895, images 40-112 | Not there. 1894 is missing from the film | St Patrick's parish book |
+| 2026-12-26 | Who were Anna's parents? | FamilySearch, Lowell marriages 1890-1895, images 40-112, spelled Tessier, Texier and Tissier | Not there. 1894 is missing from the film | St Patrick's parish book |
 ```
 
 Write down a reading that you later took back, and why. Otherwise the next session will find it again and believe it.
