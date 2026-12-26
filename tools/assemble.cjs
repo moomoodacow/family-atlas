@@ -37,15 +37,20 @@ function checkBrand(brand) {
 }
 
 const FIELDS = {
-  person: ['id', 'name', 'surname', 'alt', 'as', 'life', 'conf', 'parents', 'origin', 'gap', 'married', 'lead', 'facts'],
+  person: ['id', 'name', 'surname', 'alt', 'as', 'life', 'conf', 'parents', 'origin', 'gap', 'married', 'lead', 'facts', 'relatives'],
+  relative: ['as', 'name', 'life', 'c', 'src', 't'],
   living: ['id', 'name', 'living', 'parents', 'as'],
   fact: ['y', 'date', 'undated', 'about', 'birth', 'death', 'c', 'src', 'lead', 'place', 't', 'apart'],
-  source: ['id', 'i', 'y', 'cat', 'title', 'p', 'note', 'cite', 'url', 'read', 'scan', 'original', 'crop', 'focus', 'detail', 'tone', 'tall', 'compare', 'transcription', 'transcriptionExcerpt'],
+  source: ['id', 'i', 'y', 'cat', 'title', 'p', 'note', 'cite', 'url', 'read', 'scan', 'original', 'crop', 'focus', 'detail', 'spots', 'tone', 'tall', 'compare', 'transcription', 'transcriptionExcerpt', 'translation'],
   story: ['id', 'person', 'title', 'c', 'pic', 'note', 'parts'],
   passage: ['y', 'date', 'h', 'place', 'from', 'src', 'c', 't'],
-  question: ['id', 'title', 'people', 'have', 'next'],
+  question: ['id', 'title', 'people', 'trail', 'next', 'ask'],
+  step: ['t', 'src'],
 };
-const READ = ['image', 'paper', 'index', 'web', 'tree', 'told'];
+const READ = ['image', 'paper', 'index', 'web', 'tree', 'told', 'context'];
+/** One record can be several pictures: the two sides of a card, the pages of a file. */
+const originals = (d) => [d.original].flat();
+const pictures = (d) => originals(d).map((_, n) => 'v' + d.i + (n ? '-' + (n + 1) : '') + '.jpg');
 const isList = Array.isArray, isText = (v) => typeof v === 'string' && v.trim() !== '';
 
 /** Everything that is wrong with the data, in plain words, all at once. An empty list means that it is sound. */
@@ -70,17 +75,22 @@ function problems({ people, sources, atlas, brand }) {
     const all = list(v, 'src', where);
     say(!isList(v) || all.length, where + ': name at least one source in "src"');
     all.forEach((k) => say(refs.has(k), where + ': there is no source "' + k + '" in sources.json'));
-    return all.map((k) => refs.get(k)).filter(Boolean);
+    const src = all.map((k) => refs.get(k)).filter(Boolean);
+    say(!src.length || src.some((d) => d.read !== 'context'), where + ': a picture of the time is not evidence. Add the record that says this');
+    return src;
   };
   const known = (v, name, where) => list(v, name, where).forEach((k) => say(byId.has(k), where + ': there is no person "' + k + '" in people.json'));
   const graded = (c, where, name = '"c"') => say(GRADES.includes(c), where + ': ' + name + ' must be P, B, F or U');
   const placed = (k, where) => say(!k || atlas.places[k], where + ': there is no place "' + k + '" in atlas.json');
   // Only a record can prove something. A relative's tree or a story told at home is worth keeping, but not as proof.
-  const proven = (c, src, where) => say(c !== 'P' || !src.length || src.some((d) => !['tree', 'told'].includes(d.read)), where + ': an online tree or a family account cannot make this proven. Use F, U or B, or add a record');
+  const proven = (c, src, where) => say(c !== 'P' || !src.length || src.some((d) => !['tree', 'told', 'context'].includes(d.read)), where + ': an online tree or a family account cannot make this proven. Use F, U or B, or add a record');
   // Text can link a person, [Walter](walter), and nothing else.
+  const links = (text, where) => {
+    for (const [, k] of text.matchAll(/\[[^\]]+\]\((\w+)\)/g)) say(byId.has(k), where + ': there is no person "' + k + '" to link to');
+  };
   const prose = (text, where) => {
     if (!isText(text)) return void out.push(where + ': the text is missing');
-    for (const [, k] of text.matchAll(/\[[^\]]+\]\((\w+)\)/g)) say(byId.has(k), where + ': there is no person "' + k + '" to link to');
+    links(text, where);
     say(!/[[\]]|<\/?[a-z]|\*\*|https?:/i.test(text.replace(/\[[^\]]+\]\(\w+\)/g, '')), where + ': text can only link a person, [Walter](walter). No HTML, Markdown or web addresses');
   };
   /** The date a reader sees and the year used for the order must not tell different stories. */
@@ -89,6 +99,9 @@ function problems({ people, sources, atlas, brand }) {
     const years = (String(f.date || '').match(/\b\d{4}\b/g) || []).map(Number);
     say(!years.length || years.some((y) => Math.abs(y - f.y) < 2), where + ': "date" says ' + f.date + ' but "y" says ' + f.y);
   };
+
+  /** Nobody who may be alive is described. A hundred years is the usual line. */
+  const past = (life) => /–(about )?\d{4}|died|buried/.test(life) || +/\d{4}/.exec(life)?.[0] < new Date().getFullYear() - 100;
 
   // The tree goes up from one person, so walking the parents must reach everyone. Two lines can meet, but nobody is their own ancestor.
   const seen = new Set(), born = (p) => p?.facts?.find?.((f) => f.birth && !f.undated)?.y;
@@ -131,6 +144,7 @@ function problems({ people, sources, atlas, brand }) {
       say(+span[1] <= +span[2], p.id + ': the death comes before the birth in "life"');
       for (const [f, y] of [[birth[0], span[1]], [death[0], span[2]]]) say(!f || Math.abs(f.y - y) < 2, p.id + ': "life" says ' + y + ' but the fact says ' + f?.y);
     }
+    say(death.length || !birth[0] || past(String(birth[0].y)) || past(p.life || ''), p.id + ': born in ' + birth[0]?.y + ' with no death. Treat them as living, or add the fact of the death');
     if (birth[0] && death[0]) say(birth[0].y <= death[0].y, p.id + ': the death comes before the birth');
     facts.forEach((f, n) => {
       const where = p.id + ', fact ' + (n + 1);
@@ -144,17 +158,28 @@ function problems({ people, sources, atlas, brand }) {
       placed(f.place, where);
       if (f.lead) say(isList(f.src) && f.src.includes(f.lead), where + ': "lead" must be one of its sources');
     });
+    if (p.relatives) list(p.relatives, 'relatives', p.id).forEach((r, n) => {
+      const where = p.id + ', relative ' + (n + 1);
+      fields(r, 'relative', where);
+      say(isText(r.name) && isText(r.as), where + ': give a "name", and "as", such as "Brother"');
+      say(isText(r.life) && past(r.life), where + ': "life" must show a death, or a birth more than 100 years ago. Leave out anyone who may be living');
+      graded(r.c, where);
+      proven(r.c, cited(r.src, where), where);
+      if (r.t !== undefined) prose(r.t, where);
+    });
   }
   for (const d of sources) {
     const where = 'source ' + d.id;
     fields(d, 'source', where);
     say(Number.isInteger(d.i) && Number.isInteger(d.y), where + ': "i" and "y" must be whole numbers');
     for (const k of ['title', 'cat', 'note', 'cite']) say(isText(d[k]), where + ': "' + k + '" is missing');
+    if (isText(d.note)) links(d.note, where);
     say(READ.includes(d.read), where + ': "read" must be one of ' + READ.join(', '));
     say(!d.url || /^https:\/\//.test(d.url), where + ': the link must start with https://');
     say(!d.url || d.read !== 'told', where + ': something told at home has no link');
     say(d.url || d.scan || ['told', 'paper'].includes(d.read), where + ': give a "url" or a scan so that it can be checked. If you held the paper or stood at the stone, use "read": "paper"');
-    say(!d.scan || isText(d.original), where + ': "scan" needs "original", the file name under records/');
+    say(!d.scan || (originals(d).length && originals(d).every(isText)), where + ': "scan" needs "original", the file name under records/, or a list of them for several pages');
+    if (d.spots) list(d.spots, 'spots', where).forEach((s) => say(isList(s) && isText(s[0]) && [4, 5].includes(s.length) && s.slice(1).every(Number.isFinite) && (s[4] ?? 1) >= 1 && (s[4] ?? 1) <= originals(d).length, where + ': a spot is ["Label", across, down, zoom], and the page number when there are several pages'));
     for (const k of ['focus', 'detail']) say(!d[k] || (isList(d[k]) && d[k].length === 3 && d[k].every(Number.isFinite)), where + ': "' + k + '" is [across, down, zoom]');
     known(d.p, 'p', where);
     if (d.compare) list(d.compare, 'compare', where).forEach((k) => say(k !== d.id && refs.has(k), where + ': there is no other source "' + k + '" to compare'));
@@ -165,7 +190,7 @@ function problems({ people, sources, atlas, brand }) {
     say(byId.has(s.person) && !byId.get(s.person).living, about + ': "person" must be someone in people.json who has died');
     say(isText(s.title), about + ': the title is missing');
     graded(s.c, about);
-    say(!s.pic || refs.get(s.pic)?.scan, about + ': "pic" must be a source with a scan');
+    say(!s.pic || (refs.get(s.pic)?.scan && refs.get(s.pic).read !== 'context'), about + ': "pic" must be a record or a family photograph with a scan');
     say(!s.note || atlas.notes.some((n) => n.id === s.note), about + ': there is no open question "' + s.note + '"');
     const parts = list(s.parts, 'parts', about);
     say(parts.length, about + ': give at least one passage in "parts"');
@@ -185,7 +210,16 @@ function problems({ people, sources, atlas, brand }) {
   for (const n of atlas.notes) {
     fields(n, 'question', 'question ' + n.id);
     known(n.people, 'people', 'question ' + n.id);
-    say(isText(n.title) && isText(n.have) && isText(n.next), 'question ' + n.id + ': give a "title", what we "have" and the "next" record to look for');
+    say(isText(n.title) && isText(n.next), 'question ' + n.id + ': give a "title" and the "next" record to look for');
+    for (const k of ['next', 'ask']) if (isText(n[k])) prose(n[k], 'question ' + n.id + ', "' + k + '"');
+    const trail = list(n.trail, 'trail', 'question ' + n.id);
+    say(trail.length, 'question ' + n.id + ': give at least one step in "trail", what is known so far');
+    trail.forEach((s, i) => {
+      const where = 'question ' + n.id + ', step ' + (i + 1);
+      fields(s, 'step', where);
+      prose(s.t, where);
+      if (!isList(s.src) || s.src.length) cited(s.src, where);
+    });
   }
   say(atlas.featured.length <= 3, 'atlas.json: feature three stories at most');
   for (const k of atlas.featured) say(atlas.stories.some((s) => s.id === k && s.pic), 'atlas.json: to feature "' + k + '" it must be a story with a "pic"');
@@ -212,7 +246,7 @@ function assemble(data = load()) {
   check(data);
   const { people, sources, atlas, brand } = data;
   // What only the tools need stays out of the page, and so does the last name of a living person.
-  const page = { people: people.map((p) => (p.living ? { ...p, name: p.name.split(' ')[0] } : p)), sources: sources.map(({ original, crop, ...d }) => d), atlas: { ...atlas, brand } };
+  const page = { people: people.map((p) => (p.living ? { ...p, name: p.name.split(' ')[0] } : p)), sources: sources.map(({ original, crop, ...d }) => (isList(original) && original.length > 1 ? { ...d, pages: original.length } : d)), atlas: { ...atlas, brand } };
   const script = '(()=>{"use strict";\nconst DATA=' + JSON.stringify(page) + ';\n' + PARTS.map((f) => text('src/' + f + '.js')).join('') + '\n})();';
   new vm.Script(script, { filename: 'app.js' });
   const colors = ':root{' + COLORS.map((k) => '--' + k + ':' + brand[k]).join(';') + '}\n';
@@ -228,10 +262,10 @@ function assemble(data = load()) {
     files.set('flag-' + code.toLowerCase() + '.svg', fs.readFileSync(flagFile(code)));
   const scans = sources.filter((d) => d.scan);
   for (const d of scans)
-    for (const name of ['v' + d.i + '.jpg', 't' + d.i + '.webp']) {
+    for (const name of [...pictures(d), 't' + d.i + '.webp']) {
       assert(fs.existsSync(at('family', 'scans', name)), 'No picture for source ' + d.id + '. Run: npm run images');
       files.set(name, fs.readFileSync(at('family', 'scans', name)));
     }
   return { files, counts: [people.length, sources.length, scans.length] };
 }
-module.exports = { assemble, check, problems, load, at, json };
+module.exports = { assemble, check, problems, load, at, json, originals, pictures };

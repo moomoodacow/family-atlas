@@ -85,8 +85,9 @@ function prose(text, cls = "") {
     return p;
   });
 }
+/** A name in a sentence. Resting on it says who that is. */
 const personLink = (id, text = people[id].name) =>
-  button(people[id].name + ", " + position(id), () => go(pathOf(id)), "name-link", text);
+  Object.assign(button(people[id].name + ", " + position(id), () => go(pathOf(id)), "name-link", text), { title: position(id) });
 function personCard(id, label = position(id)) {
   const b = button(label + ", " + people[id].name, () => go(pathOf(id)), "person-card",
     el("span", "", el("small", "", label), el("strong", "", people[id].living ? firstName(id) : people[id].name), people[id].life && el("small", "", people[id].life)),
@@ -132,7 +133,7 @@ function sourceTile(k, order) {
   const d = docs[k];
   const b = button("Open " + d.title, () => openRecord(k, order), "tile",
     d.scan ? el("span", "tile-page", image(d.thumb)) : el("span", "tile-page bare", icon("doc")),
-    el("span", "", el("small", "", d.cat + (d.read === "tree" ? "" : " · " + d.y)), el("strong", "", d.title)));
+    el("span", "", el("small", "", kindOf(d)), el("strong", "", d.title)));
   b.dataset.source = k;
   return b;
 }

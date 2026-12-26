@@ -243,6 +243,11 @@ input[type="range"]::-moz-range-thumb { width: 12px; height: 12px; border-radius
 .life-foot { display: grid; gap: 34px; padding-left: 34px }
 .open-question { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; padding: 14px 0; border-bottom: 1px solid var(--line); font: 550 20px/1.15 var(--ser) }
 .life-foot .kin .kicker { grid-column: 1 / -1 }
+.relative { padding: 14px 0; border-bottom: 1px solid var(--line) }
+.relative > strong { display: block; margin: 2px 0; font: 600 20px/1.15 var(--ser) }
+.relative .grade { margin-left: 10px }
+.relative p { margin-top: 6px; max-width: 60ch }
+.relative .tiles { margin-top: 8px }
 .continue { display: grid; grid-template-columns: 1fr auto; align-items: center; padding: 22px 24px; border-radius: 18px; background: var(--ink); color: var(--paper) }
 .continue:hover { background: var(--accent) }
 .continue small { color: inherit; opacity: .8 }
@@ -314,6 +319,11 @@ summary .icon { width: 24px; height: 24px; flex: none; transition: transform .25
 [open] > summary .icon { transform: rotate(45deg) }
 .answer { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 44px; padding: 0 0 30px; font-size: 17px }
 .answer p { margin-top: 5px }
+.evidence { list-style: none; margin: 0 0 26px; padding: 0 }
+.evidence li { position: relative; padding: 0 0 20px 26px; max-width: 68ch; font-size: 17px }
+.evidence li:before { content: ""; position: absolute; left: 0; top: 7px; width: 10px; height: 10px; border-radius: 50%; background: var(--accent) }
+.evidence li:not(:last-child):after { content: ""; position: absolute; left: 4px; top: 22px; bottom: -3px; width: 2px; background: var(--line) }
+.evidence .tiles { margin-top: 8px }
 .answer .person-card { background: var(--card) }
 .answer .kin { grid-column: 1 / -1; margin: 0 }
 .about { margin-top: 84px }
@@ -384,6 +394,8 @@ dialog[open] { animation: arrive .28s }
 .photo { position: relative; background: color-mix(in srgb, var(--ink) 80%, #000); min-height: 0 }
 .stage-tools { position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%); display: flex; border-radius: 14px; background: var(--card); box-shadow: var(--lift); overflow: hidden }
 .stage-tools:empty { display: none }
+.stage-pages { top: 14px; bottom: auto }
+.stage-pages > span { pointer-events: none; font-variant-numeric: tabular-nums }
 .stage-tools > * { height: 44px; min-width: 44px; padding: 0 13px; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 550; color: inherit; text-decoration: none; white-space: nowrap }
 .stage-tools > *:hover:not(:disabled) { background: var(--ink); color: var(--paper) }
 .photo .stage { position: absolute; inset: 0; display: grid; place-items: center; overflow: hidden; touch-action: none; cursor: grab; color: var(--paper) }
@@ -393,6 +405,9 @@ dialog[open] { animation: arrive .28s }
 .notes { overflow: auto; padding: 24px 26px 40px; display: grid; gap: 26px; align-content: start }
 .notes p, .notes .use { margin-top: 6px }
 .tells { font: 400 20px/1.4 var(--ser) }
+.spots { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px }
+.spots button { padding: 9px 13px; border-radius: 11px; background: var(--wash); font-size: 14px; font-weight: 550; text-align: left }
+.spots button:hover { background: var(--ink); color: var(--paper) }
 blockquote { margin: 10px 0 0; padding-left: 16px; border-left: 3px solid var(--second); font: 400 16px/1.45 var(--ser) }
 .use { display: grid; grid-template-columns: 46px 1fr auto; align-items: center; width: calc(100% + 16px); margin-inline: -8px; padding: 8px; border-radius: 11px }
 .use time { font-size: 13px; font-weight: 650 }
@@ -491,11 +506,12 @@ blockquote { margin: 10px 0 0; padding-left: 16px; border-left: 3px solid var(--
   .viewer.no-page { height: fit-content; max-height: 88dvh; margin-bottom: 0; border-radius: 24px 24px 0 0 }
   .reader-head { padding: 12px 12px 12px 18px; gap: 8px }
   .reader-head h2 { font-size: 20px }
+  .reader-head .quiet span { display: none }
   .turn { gap: 4px; font-size: 13px }
   .reader-body { display: block; overflow: auto }
   .photo { height: 58dvh; position: sticky; top: 0 }
   .notes { position: relative; background: var(--card); padding: 22px 20px 50px; border-radius: 20px 20px 0 0; margin-top: -16px; overflow: visible }
-  .stage-tools { bottom: 28px }
+  .stage-tools:not(.stage-pages) { bottom: 28px }
 }
 /* A question opened from a link stops below the bar at the top of a phone. */
 [id^="note-"] { scroll-margin-top: 84px }

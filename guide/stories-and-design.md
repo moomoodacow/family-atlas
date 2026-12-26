@@ -13,9 +13,19 @@ Someone's aunt will read this on a phone. Give her a person, not a report.
 - **Hard things plainly.** Who did what to whom, by name, and who says so. No excuses and no verdicts.
 - **Avoid** "little did they know", "a testament to", "rich tapestry", exclamation points and long dashes. Read it out loud.
 
+**Write every life the same way**, so that a reader who opens ten of them is never lost. The first sentence places the person: whose mother, whose grandfather. Name a relative by who they are before you use the name, "his sister Ann". Order the passages by date. Keep spellings, film numbers and arguments about evidence out of the story: they belong with the source or in an open question. If all you have is two censuses, write two good sentences and stop.
+
 What makes a story? A choice, a loss, a move, a fight with an office, a trade, a kindness, or one object that survived. Not everyone has one. A person with three good facts and an honest gap is fine.
 
 Ask the person to read each story. They will hear what is wrong.
+
+### An open question is a story too
+
+Often it is the best one. Tell it as a trail: what the first record said, what the next one changed, who has been ruled out, and what would settle it. One record under each step. Then ask what might be in a drawer at home. Relatives answer a clear question far more often than they answer "do you have anything?"
+
+### Pictures of the time
+
+With no photograph of someone, a dated picture of their street, ship or workplace helps a reader stand there. Mark it `"read": "context"`, and the site says that it does not show the family and never lets it prove a fact. Pick the right town within ten years or so. Credit the collection and check the terms. One to a story is plenty. Never generate a face or a scene and let it pass for an old photograph.
 
 ## The look: ask first
 

@@ -94,7 +94,8 @@
      "date": "23 April 1911",
      "place": "boston",
      "src": [
-      "passenger_1911"
+      "passenger_1911",
+      "whitby_1910"
      ],
      "t": "Josiah was 22 when the ship reached Boston. The list gives his trade as boatbuilder and his money as 11 pounds. His father [Amos](amos) had built ships in Whitby until iron took the work.",
      "from": "liverpool"
@@ -200,8 +201,28 @@
    "people": [
     "edith"
    ],
-   "have": "She said in 1930 that she was 37 and born in England. Whitby had two girls of that name, and one was buried in 1899. That leaves one fitting birth, and nothing yet that joins it to Gloucester.",
-   "next": "The marriage certificate of 7 June 1919 should name her parents. The town clerk holds it."
+   "trail": [
+    {
+     "t": "In 1930 she told the census that she was 37 and born in England.",
+     "src": [
+      "census_1930"
+     ]
+    },
+    {
+     "t": "Whitby had two girls of that name. One was buried in 1899 at five, so she is not ours.",
+     "src": [
+      "varley_burial"
+     ]
+    },
+    {
+     "t": "That leaves one birth that fits, and nothing yet that joins it to Gloucester. Her marriage index gives no parents.",
+     "src": [
+      "marriage_1919"
+     ]
+    }
+   ],
+   "next": "The marriage certificate of 7 June 1919 should name her parents. The town clerk of Gloucester holds it.",
+   "ask": "A letter with an English stamp, or a birthday book with her sisters in it."
   },
   {
    "id": "amos",
@@ -209,7 +230,20 @@
    "people": [
     "amos"
    ],
-   "have": "One online tree says 1919 and gives no source.",
+   "trail": [
+    {
+     "t": "He was alive on the last day of March 1901, a widower of 49.",
+     "src": [
+      "harlow_1901"
+     ]
+    },
+    {
+     "t": "One online tree says 1919 and gives no source.",
+     "src": [
+      "tree_harlow"
+     ]
+    }
+   ],
    "next": "The burial registers of Whitby from 1901 to 1925, read page by page."
   },
   {
@@ -218,8 +252,22 @@
    "people": [
     "grace"
    ],
-   "have": "Only her stone and what her son remembers. No page found so far names them.",
-   "next": "Her marriage certificate, or a funeral card or family Bible at home."
+   "trail": [
+    {
+     "t": "Her stone gives her day of birth and the name Pender.",
+     "src": [
+      "harlow_stone"
+     ]
+    },
+    {
+     "t": "Her son remembers her books and her handwriting. He never met her parents.",
+     "src": [
+      "told_daniel"
+     ]
+    }
+   ],
+   "next": "Her marriage certificate, which should name both of them.",
+   "ask": "A funeral card, a family Bible, or a wedding photograph with names on the back."
   }
  ],
  "about": [

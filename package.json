@@ -9,6 +9,7 @@
   "scripts": {
     "begin": "node tools/begin.cjs",
     "dev": "node tools/serve.cjs",
+    "gaps": "node tools/gaps.cjs",
     "images": "node tools/images.mjs",
     "build": "node tools/build.cjs",
     "test": "node --test \"test/*.test.cjs\""

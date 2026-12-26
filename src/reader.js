@@ -9,7 +9,8 @@ const turnRecord = (dir) => {
   if (k) readRecord(k);
 };
 function readRecord(k) {
-  const d = docs[k], view = $("view"), request = ++ticket, at = readingOrder.indexOf(k);
+  const d = docs[k], view = $("view"), at = readingOrder.indexOf(k);
+  ticket++;
   reading = k;
   stopScan();
   if ($("modal").open) $("modal").close();
@@ -26,44 +27,69 @@ function readRecord(k) {
     web: "Read on the web page linked below.",
     paper: d.scan ? "" : "Seen in person. There is no copy here.",
     told: "Told in the family, not read in a record.",
+    context: "A picture of the time or the place. It does not show the family.",
   }[d.read];
   const uses = P.flatMap((p) => (p.living ? [] : lifeOf(p.id).filter((r) => sourcesOf(r).includes(k))));
+  const asked = atlas.notes.filter((n) => n.trail.some((s) => s.src.includes(k)));
+  const around = P.filter((p) => p.relatives?.some((r) => r.src.includes(k)) && !uses.some((r) => r.id === p.id));
   const notes = el("div", "notes",
-    el("section", "", kicker("What this record tells us"), el("p", "tells", d.note), how && el("p", "how", how)),
+    el("section", "", kicker("What this record tells us"), prose(d.note, "tells"), how && el("p", "how", how)),
+    d.spots?.length > 0 && el("section", "", kicker("Find it on the page"), el("div", "spots", d.spots.map(([label, x, y, zoom, page = 1]) =>
+      button(label, () => { view.querySelector(".reader-body").scrollTop = 0; showPage(page, [x, y, zoom]); })))),
     d.transcription && el("section", "", kicker(d.transcriptionExcerpt ? "From the page" : "The words on the page"),
       el("blockquote", "", d.transcription.split(/\n+/).map((t) => el("p", "", t)))),
-    uses.length > 0 && el("section", "", kicker("Where the atlas uses it"), uses.map((r) =>
+    d.translation && el("section", "", kicker("In English"), el("blockquote", "", d.translation.split(/\n+/).map((t) => el("p", "", t)))),
+    uses.length + asked.length + around.length > 0 && el("section", "", kicker("Where the atlas uses it"), uses.map((r) =>
       button("Open " + r.date + " in " + people[r.id].name + "’s life", () => (view.close(), go("person-" + r.id + "-" + r.slug)), "use",
-        el("time", "", r.undated ? "?" : String(r.y)), el("span", "", el("strong", "", people[r.id].name), el("small", "", position(r.id))), icon("next")))),
+        el("time", "", r.undated ? "?" : String(r.y)), el("span", "", el("strong", "", people[r.id].name), el("small", "", position(r.id))), icon("next"))),
+      around.map((p) => button("Open " + p.name + "’s life", () => (view.close(), go("person-" + p.id)), "use", icon("people"), el("span", "", el("strong", "", p.name), el("small", "", "Family around this life")), icon("next"))),
+      asked.map((n) => button("Open the question: " + n.title, () => (view.close(), go("note-" + n.id)), "use", icon("ask"), el("span", "", el("strong", "", n.title), el("small", "", "Open question")), icon("next")))),
     d.compare?.length > 0 && el("section", "", kicker("Compare with"), el("div", "tiles", d.compare.map((c) => sourceTile(c, [k, ...d.compare])))),
     el("section", "", kicker("Source " + d.i), el("p", "how", d.cite), link));
-  const head = el("div", "reader-head", el("div", "", kicker(d.cat + (d.read === "tree" ? "" : " · " + d.y)), el("h2", "", d.title)),
+  const head = el("div", "reader-head", el("div", "", kicker(kindOf(d)), el("h2", "", d.title)),
+    shareButton("record-" + k, d.title, el("span", "", "Link")),
     readingOrder.length > 1 && el("div", "turn", prev, el("span", "", at + 1 + " / " + readingOrder.length), next), close);
   view.setAttribute("aria-label", d.title);
   view.classList.toggle("no-page", !d.scan);
-  const stage = d.scan && el("div", "stage", el("p", "", "Opening the page…")), tools = d.scan && el("div", "stage-tools");
-  view.replaceChildren(head, el("div", "reader-body", d.scan && el("div", "photo", stage, tools), notes));
+  const stage = d.scan && el("div", "stage", el("p", "", "Opening the page…")), tools = d.scan && el("div", "stage-tools"), leaves = d.pages > 1 && el("div", "stage-tools stage-pages");
+  view.replaceChildren(head, el("div", "reader-body", d.scan && el("div", "photo", stage, leaves, tools), notes));
   if (!view.open) view.showModal();
   close.focus({ preventScroll: true });
-  if (d.scan) loadScan();
+  let shown = 0, fly;
+  if (d.scan) showPage(1, narrow.matches && d.focus);
 
-  async function loadScan() {
+  /** One page of the record, and the spot on it to look at. */
+  async function showPage(n, spot) {
+    if (n === shown) return spot && fly(spot);
+    const request = ++ticket;
+    stopScan();
+    stage.replaceChildren(el("p", "", "Opening the page…"));
     try {
-      const img = image("v" + d.i + ".jpg", d.title);
+      const img = image("v" + d.i + (n > 1 ? "-" + n : "") + ".jpg", d.title + (d.pages > 1 ? ", page " + n : ""));
       await img.decode();
       if (request !== ticket || !view.open) return;
       stage.replaceChildren(img);
-      bindScan(img, stage, tools, d);
+      shown = n;
+      fly = bindScan(img, stage, tools, n === 1 && d.focus);
       const save = el("a", "", "Save");
-      Object.assign(save, { download: "record-" + d.i + ".jpg", href: img.src });
+      Object.assign(save, { download: "record-" + d.i + (n > 1 ? "-" + n : "") + ".jpg", href: img.src });
       tools.append(save);
+      if (leaves) {
+        const earlier = button("Previous page", () => showPage(n - 1), "", icon("prev")), later = button("Next page", () => showPage(n + 1), "", icon("next"));
+        earlier.disabled = n === 1;
+        later.disabled = n === d.pages;
+        leaves.replaceChildren(earlier, el("span", "", "Page " + n + " of " + d.pages), later);
+      }
+      if (spot) fly(spot);
     } catch {
       if (request !== ticket || !view.open) return;
-      stage.replaceChildren(button("Could not open this page. Try again", () => readRecord(k)));
+      shown = 0;
+      stage.replaceChildren(button("Could not open this page. Try again", () => showPage(n, spot)));
     }
   }
 }
-function bindScan(img, frame, tools, d) {
+/** Makes one page move under the hand. Returns a way to go to a spot on it: [across, down, zoom]. */
+function bindScan(img, frame, tools, focus) {
   let w, h, scale, x, y;
   const less = button("Zoom out", () => zoom(1 / 1.5), "", icon("minus")), more = button("Zoom in", () => zoom(1.5), "", icon("plus"));
   const draw = () => {
@@ -91,9 +117,8 @@ function bindScan(img, frame, tools, d) {
     scale = z;
     draw();
   };
-  const entry = () => {
+  const fly = ([fx, fy, s]) => {
     fit();
-    const [fx, fy, s] = d.focus;
     scale = Math.max(1, Math.min(14, (frame.clientWidth * s) / w, (frame.clientHeight * 5) / h));
     x = (0.5 - fx) * w * scale;
     y = (0.5 - fy) * h * scale;
@@ -109,7 +134,7 @@ function bindScan(img, frame, tools, d) {
   frame.ondblclick = (e) => (scale > 1 ? fit() : zoom(2.6, ...point(e)));
   frame.onwheel = (e) => (e.preventDefault(), zoom(Math.exp(-e.deltaY * 0.002), ...point(e)));
   tools.replaceChildren(less, button("Full page", fit), more);
-  if (d.focus) tools.append(button("Go to the entry", entry, "to-entry"));
+  if (focus) tools.append(button("Go to the entry", () => fly(focus), "to-entry"));
   let size = "";
   const watch = new ResizeObserver(() => {
     const now = frame.clientWidth + "x" + frame.clientHeight;
@@ -118,6 +143,6 @@ function bindScan(img, frame, tools, d) {
   });
   fit();
   watch.observe(frame);
-  if (d.focus && narrow.matches) entry();
   stopScan = () => watch.disconnect();
+  return fly;
 }

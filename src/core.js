@@ -49,7 +49,13 @@ function position(id) {
 /** Text in the data can link a person, [Amos](amos), and nothing else. */
 const LINK = /\[([^\]]+)\]\((\w+)\)/g;
 const plain = (s) => s.replace(LINK, "$1");
-const scansOf = (list) => list.filter((k) => docs[k].scan);
+/** A picture of the time or the place shows neither the family nor a fact, so it never speaks for a passage. */
+const isContext = (k) => docs[k].read === "context";
+/** The sources with a page to show, records first. */
+const scansOf = (list) => list.filter((k) => docs[k].scan).sort((a, b) => isContext(a) - isContext(b));
+const recordsOf = (list) => scansOf(list).filter((k) => !isContext(k));
+/** What a source is, in a few words. */
+const kindOf = (d) => d.cat + (d.read === "tree" ? "" : " · " + d.y) + (d.read === "context" ? " · not the family" : "");
 
 const MONTH = /(?:(\d{1,2}) )?(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]* /;
 /** A sortable day within the year, or 0 when the date names no month. */
@@ -82,10 +88,10 @@ function lifeOf(id) {
       s.parts.forEach((part, i) =>
         rows.push({
           ...part, id, story: s, slug: s.id + (i ? "-" + (i + 1) : ""),
-          title: i ? part.h : s.title, c: part.c || s.c, facts: [], lead: scansOf(part.src)[0] || part.src[0],
+          title: i ? part.h : s.title, c: part.c || s.c, facts: [], lead: recordsOf(part.src)[0] || part.src.find((k) => !isContext(k)),
         }));
   people[id].facts.forEach((f, k) => {
-    const lead = f.lead || scansOf(f.src).find((s) => docs[s].y === f.y) || scansOf(f.src)[0] || f.src[0];
+    const lead = f.lead || recordsOf(f.src).find((s) => docs[s].y === f.y) || recordsOf(f.src)[0] || f.src.find((k) => !isContext(k));
     const near = f.apart ? [] : rows.filter((r) => r.story && r.y === f.y && r.src.includes(f.lead || f.src[0]));
     const home = near.find((r) => r.lead === lead) || near[0];
     if (home) home.facts.push(f);
@@ -113,7 +119,7 @@ function ends(id) {
   const p = people[id], rows = lifeOf(id);
   const from = (fact) => {
     const row = rows.find((r) => r.facts.includes(fact));
-    const src = fact.lead || scansOf(fact.src)[0] || fact.src[0];
+    const src = fact.lead || recordsOf(fact.src)[0] || fact.src.find((k) => !isContext(k));
     return { when: whenOf(fact), c: fact.c, place: fact.place, src, row };
   };
   const born = p.facts.find((f) => f.birth), died = p.facts.find((f) => f.death), after = /after (\d+)$/.exec(p.life);

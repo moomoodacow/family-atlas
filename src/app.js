@@ -38,6 +38,7 @@ function route(path) {
   }
   if (kind === "place" && places[rest]) return { page: "places", args: [null, null, rest] };
   if (kind === "note" && atlas.notes.some((n) => n.id === rest)) return { page: "questions", args: [rest] };
+  if (kind === "record" && docs[rest]) return { page: "documents", args: [], record: rest };
   if (kind === "stories") return { page: "people", args: [] };
   if (tabs.some(([p]) => p === kind)) return { page: kind, args: [] };
   return { page: "", args: [] };
@@ -62,7 +63,7 @@ function render(fresh = false) {
   if (to.args?.[0] && to.page === "places" && !inLine(to.args[0])) branch = "both";
   lineSelect.value = branch;
   // The page behind: the one asked for, or whichever one the reader came from.
-  const hash = to.person ? route.base : pathNow();
+  const hash = to.person ? route.base : to.record ? "documents" : pathNow();
   const behind = to.person ? route(hash) : to, key = branch + "|" + hash;
   if (open.page !== key || fresh || !back.firstChild) {
     const make = { "": treePage, people: peoplePage, timeline: timelinePage, places: placesPage, documents: documentsPage, questions: questionsPage }[behind.page];
@@ -86,6 +87,7 @@ function render(fresh = false) {
     front.prepend(life);
     life.arrive(saved?.front);
   } else front.replaceChildren();
+  if (to.record) openRecord(to.record, D.map((d) => d.id));
   for (const b of rail.querySelectorAll(".tab"))
     if (b.dataset.page === behind.page) b.setAttribute("aria-current", "page");
     else b.removeAttribute("aria-current");
@@ -100,6 +102,7 @@ window.addEventListener("popstate", () => {
 $("view").addEventListener("close", () => {
   ticket++;
   reading = null;
+  if (pathNow().startsWith("record-")) history.replaceState(scrollers(), "", "#documents");
   stopScan();
 });
 for (const id of ["view", "modal"]) $(id).addEventListener("click", (e) => e.target === $(id) && $(id).close());

@@ -33,7 +33,8 @@ Nothing, if you start with FamilySearch, which is free. The fastest start is Anc
 
 - A tree that fills the screen, on a phone too.
 - A page for each life: dated moments, a map, and the record behind every sentence.
-- A map of everywhere they lived, a timeline, a library of documents, and an honest list of what nobody knows yet.
+- A map of everywhere they lived, a timeline, and a library of documents you can zoom into.
+- The questions nobody has answered yet, each told as a trail of clues. Relatives love to solve these.
 - Colors and a mark that come from your own family's story. Or a design of your own, if you would rather.
 
 Your copy is private. The site can stay on your computer or go online at an address only you hand out.

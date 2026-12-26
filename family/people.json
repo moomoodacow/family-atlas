@@ -257,6 +257,27 @@
     "death": true,
     "place": "gloucester"
    }
+  ],
+  "relatives": [
+   {
+    "as": "Sister",
+    "name": "Ann Harlow",
+    "life": "born about 1885",
+    "c": "P",
+    "src": [
+     "harlow_1901"
+    ],
+    "t": "At 16 she was a dressmaker and kept the house. A marriage record of hers could name the mother that Josiah’s page leaves out."
+   },
+   {
+    "as": "Sister",
+    "name": "Ellen Harlow",
+    "life": "born about 1892",
+    "c": "P",
+    "src": [
+     "harlow_1901"
+    ]
+   }
   ]
  },
  {

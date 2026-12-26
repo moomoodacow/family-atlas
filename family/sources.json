@@ -19,7 +19,27 @@
    0.5,
    1.9
   ],
-  "original": "example/harlow_1901.jpg"
+  "original": "example/harlow_1901.jpg",
+  "spots": [
+   [
+    "Amos, a widower",
+    0.34,
+    0.44,
+    2.2
+   ],
+   [
+    "Ann",
+    0.3,
+    0.485,
+    2.4
+   ],
+   [
+    "Ellen",
+    0.3,
+    0.568,
+    2.4
+   ]
+  ]
  },
  {
   "i": 2,
@@ -40,7 +60,21 @@
    0.6,
    1.9
   ],
-  "original": "example/passenger_1911.jpg"
+  "original": "example/passenger_1911.jpg",
+  "spots": [
+   [
+    "His trade",
+    0.4,
+    0.605,
+    3.4
+   ],
+   [
+    "The cousin in Gloucester",
+    0.74,
+    0.605,
+    3
+   ]
+  ]
  },
  {
   "i": 3,
@@ -120,7 +154,31 @@
    0.5,
    1.1
   ],
-  "original": "example/shed_1934.jpg"
+  "original": [
+   "example/shed_1934.jpg",
+   "example/shed_1934_back.jpg"
+  ],
+  "spots": [
+   [
+    "Josiah",
+    0.89,
+    0.67,
+    3
+   ],
+   [
+    "Walter",
+    0.13,
+    0.7,
+    4
+   ],
+   [
+    "Grace’s words on the back",
+    0.4,
+    0.48,
+    1.6,
+    2
+   ]
+  ]
  },
  {
   "i": 7,
@@ -274,9 +332,10 @@
    0.27,
    1.25
   ],
-  "transcription": "Le dix sept août mil huit cent quatre vingt dix, nous prêtre soussigné avons baptisé Émile, né hier, fils légitime de [the fold]",
+  "transcription": "Le dix sept août mil huit cent quatre vingt dix, nous prêtre soussigné avons baptisé Émile, né hier, fils légitime de Joseph [the fold]",
   "transcriptionExcerpt": true,
-  "original": "example/baptism_1890.jpg"
+  "original": "example/baptism_1890.jpg",
+  "translation": "On the seventeenth of August eighteen hundred and ninety, we the undersigned priest baptized Émile, born yesterday, legitimate son of Joseph [the fold]"
  },
  {
   "i": 15,
@@ -349,5 +408,20 @@
   "cite": "Invented. A public online family tree.",
   "url": "https://example.com/tree-harlow",
   "read": "tree"
+ },
+ {
+  "i": 20,
+  "id": "whitby_1910",
+  "y": 1910,
+  "cat": "Picture of the time",
+  "title": "Whitby harbor before he left",
+  "p": [
+   "josiah"
+  ],
+  "note": "The harbor about a year before Josiah sailed. Nobody in it is known to be family.",
+  "cite": "Invented. A drawing that stands in for a dated postcard. In a real atlas this names the collection, the photographer and the terms of use.",
+  "read": "context",
+  "scan": true,
+  "original": "example/whitby_1910.jpg"
  }
 ]

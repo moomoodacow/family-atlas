@@ -57,7 +57,7 @@ const tour = (page, paths) =>
 const tabs = ['', 'people', 'timeline', 'places', 'documents', 'questions'];
 const used = new Set([...dead.flatMap((p) => p.facts.map((f) => f.place)), ...stories.flatMap((s) => s.parts.map((p) => p.place))].filter(Boolean));
 const paths = [
-  ...tabs, 'nonsense', 'person-nobody', ...notes.map((n) => 'note-' + n.id), ...people.map((p) => 'person-' + p.id),
+  ...tabs, 'nonsense', 'person-nobody', ...notes.map((n) => 'note-' + n.id), ...sources.map((s) => 'record-' + s.id), ...people.map((p) => 'person-' + p.id),
   ...stories.map((s) => 'story-' + s.id), ...dead.map((p) => 'places-' + p.id), ...Object.keys(places).filter((k) => used.has(k)).map((k) => 'place-' + k),
 ];
 for (const width of [1440, 390])
@@ -127,6 +127,16 @@ if (scanned)
       await page.waitForFunction(() => !document.querySelector('#view').open);
       assert.deepEqual(page.problems, []);
     });
+const paged = sources.find((s) => s.scan && Array.isArray(s.original) && s.original.length > 1);
+if (paged)
+  test('a record of several pages turns to each of them', async () => {
+    const page = await open('#record-' + paged.id);
+    const at = (n) => page.waitForFunction((n) => document.querySelector('.photo .stage img')?.src.endsWith(n), {}, n);
+    await at('/v' + paged.i + '.jpg');
+    await page.click('[aria-label="Next page"]');
+    await at('/v' + paged.i + '-2.jpg');
+    assert.deepEqual(page.problems, []);
+  });
 const mover = dead.find((p) => new Set(p.facts.map((f) => f.place).filter(Boolean)).size > 1);
 if (mover)
   test('following a life moves the map from place to place', async () => {

@@ -22,13 +22,13 @@ const small = () => ({
   atlas: {
     title: 'Test', subject: 'Ada’s family', start: 'me', places: { york: ['York', -1.08, 53.96, 'GB-ENG'] }, featured: [], about: [],
     stories: [{ id: 'mill', person: 'dad', title: 'The mill', c: 'P', parts: [{ y: 1920, date: '1920', place: 'york', src: ['cert'], t: 'It ran.' }] }],
-    notes: [{ id: 'who', title: 'Who?', people: ['mum'], have: 'Nothing.', next: 'A record.' }],
+    notes: [{ id: 'who', title: 'Who?', people: ['mum'], trail: [{ t: 'She married [Ben](dad).', src: ['cert'] }, { t: 'Nothing else yet.', src: [] }], next: 'A record.' }],
   },
 });
 test('this family passes and becomes a site', () => {
   const { files } = assemble(), page = files.get('index.html');
   assert(page.startsWith('<!doctype html>') && !page.includes('@@'));
-  for (const name of files.keys()) assert.match(name, /^(index\.html|(app|map)\.js|app\.css|mark\.svg|flag-[a-z-]+\.svg|fonts\.txt|\w+\.woff2|relief\.webp|v\d+\.jpg|t\d+\.webp)$/);
+  for (const name of files.keys()) assert.match(name, /^(index\.html|(app|map)\.js|app\.css|mark\.svg|flag-[a-z-]+\.svg|fonts\.txt|\w+\.woff2|relief\.webp|v\d+(-\d+)?\.jpg|t\d+\.webp)$/);
   assert(!/"(original|crop)":/.test(files.get('app.js')), 'A path to the originals is in the page');
 });
 test('the small example and an empty atlas pass', () => {
@@ -72,6 +72,13 @@ const broken = {
   'a question about nobody': (d) => delete d.atlas.notes[0].people,
   'HTML in the text': (d) => (d.people[1].lead = 'A <b>miller</b>.'),
   'a question without a next step': (d) => delete d.atlas.notes[0].next,
+  'a question that does not say what is known': (d) => (d.atlas.notes[0].trail = []),
+  'a question that leans on a source that is not there': (d) => (d.atlas.notes[0].trail[0].src = ['nothing']),
+  'a fact that rests on a picture of the time': (d) => (d.sources[0].read = 'context'),
+  'a born ancestor with no death who may be alive': (d) => { d.people[1].life = 'born 1960'; d.people[1].facts = [{ ...d.people[1].facts[0], y: 1960, date: '1 May 1960' }]; },
+  'a relative who may be alive': (d) => (d.people[1].relatives = [{ as: 'Brother', name: 'Sam Alder', life: 'born 1950', c: 'P', src: ['cert'] }]),
+  'a relative without a source': (d) => (d.people[1].relatives = [{ as: 'Brother', name: 'Sam Alder', life: '1902–1960', c: 'P', src: [] }]),
+  'a spot on a page that does not exist': (d) => (d.sources[0].spots = [['His name', 0.5, 0.5, 2, 3]]),
   'a Social Security number': (d) => (d.sources[0].note = 'Number 123-45-6789.'),
   'a Social Security number with spaces': (d) => (d.sources[0].cite = 'Card 123 45 6789.'),
   'two sides of the tree in one color': (d) => (d.brand = { ...d.brand, second: d.brand.first }),
@@ -83,6 +90,14 @@ for (const [name, change] of Object.entries(broken))
     change(data);
     assert.throws(() => check(data), /^(Error: )?\d+ things? to fix in family/);
   });
+test('takes a relative who has died, a spot on the page and a picture beside a record', () => {
+  const data = small();
+  data.people[1].relatives = [{ as: 'Brother', name: 'Sam Alder', life: '1902–1960', c: 'P', src: ['cert'], t: 'He worked with [Ben](dad).' }];
+  data.sources.push({ ...data.sources[0], id: 'street', i: 3, read: 'context' });
+  data.sources[0].spots = [['His name', 0.5, 0.5, 2]];
+  data.atlas.stories[0].parts[0].src.push('street');
+  assert.deepEqual(problems(data), []);
+});
 test('lists every problem at once, and says where', () => {
   const data = small();
   delete data.people[1].facts[0].c;

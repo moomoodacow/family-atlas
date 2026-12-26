@@ -11,6 +11,8 @@
 
 Go up one generation at a time. Do not jump to an interesting ancestor in 1650 and work back down.
 
+`npm run gaps` lists what is missing, nearest first: parents not found, weak links and how many people hang from each, births and deaths known only from an index, and the open questions. Start each session with it. A gap close to the start is worth more than one far up, because everyone behind it is waiting.
+
 ## Grades
 
 | | Means | Needs |
@@ -27,10 +29,33 @@ A parent link needs its own evidence. A birth date does not prove a parent. Cite
 ## What counts as evidence
 
 - **Who told the clerk, and how did they know?** A death certificate is good for the death and weaker for the birth, because a grieving son-in-law answered the questions.
-- **An index and the page it points to are one source.** So are three web pages that copied the same book. Count people who knew, not pages.
+- **An index and the page it points to are one source.** So are two indexes of the same entry, a notice printed in three newspapers, and three web pages that copied the same book. Count people who knew, not pages.
+- **One person can stand behind two records.** If the same daughter filled in the death certificate and the obituary, her mistake is in both.
 - **An online tree is a lead.** Its attached records can be excellent. Its conclusions are somebody's guess until you have checked them.
 - **Printed abstracts drop lines and misread names.** Go to the original when it matters.
-- **A search with no result is not proof of absence.** The page may be missing, the film restricted, the name misread. Log exactly which collection and years you searched.
+- **A search with no result is not proof of absence.** The page may be missing, the film restricted, the name misread. Log exactly which collection, years and images you searched.
+- **Living near each other is not kinship.** Neither is the same ship, the same lodging house or the same graveyard. Each is a reason to look.
+
+### Two people of one name
+
+This is the test that decides most hard cases. Before a record joins the atlas, set it beside one you are already sure of and compare what does not depend on the name:
+
+| Compare | Because |
+|---|---|
+| Spouse, children and their order | Two men of one name rarely have the same three children |
+| Street and house number, year by year | City directories join two censuses that do not mention each other |
+| Neighbors on the page | They often moved together, and they appear again as witnesses |
+| Witnesses, godparents, the person paid for the ticket | Mostly family |
+| Trade, church, signature or mark | A man who signed in 1870 did not sign with an X in 1880 |
+| Two places in one season | If both hold up, they are two people |
+
+Then name the strongest other candidate and the record that rules them out. If nothing does, the grade is probable at best.
+
+### Say which date it is
+
+A baptism is not a birth, a license is not a wedding, a burial is not a death, and the day of a newspaper is not the day of the event. A ticket can be cancelled, and a name struck off a ship's list did not sail. A draft card is not service, and what the regiment did is not what the man did. Write what the record says happened.
+
+A birthplace that changes from census to census stays with each census. Do not pick the one that suits the story.
 
 ## The mistakes that cost the most
 
@@ -46,13 +71,16 @@ A parent link needs its own evidence. A birth date does not prove a parent. Cite
 
 ## Ways past a wall
 
-- **Research everyone around them.** Brothers, sisters, witnesses, godparents, neighbors, the lodger. A sister's obituary may name the mother that your ancestor's never did.
+- **Research everyone around them.** Brothers, sisters, witnesses, godparents, neighbors, the lodger. A sister's obituary may name the mother that your ancestor's never did. Keep the useful ones in the atlas as `relatives` of the person they stood beside.
+- **Search by address, not by name.** When the index has mangled the name, find the street in the census. Cities renumbered their houses, so look for a conversion table before you decide that they moved.
 - **Follow the money and the land.** Deeds and wills name wives, children and sons-in-law before anyone kept vital records.
 - **Search full text, not names.** Try FamilySearch full text and archive.org with an odd word: the ship, the farm, the trade, the street.
 - **Wildcards.** `Schn*d*r`, `T?ssier`. Search with only the parents' first names. Search the wife.
 - **Change the language.** Local words and local spelling: baptême, Taufe, chrzest, dop. Old German, French and Polish hands follow set phrases, so learn the phrase and read the gaps.
 - **Change the kind of record.** Church, land, court, tax, school, union, lodge, hospital, newspaper, city directory.
-- **Walk the page.** Turn the images one by one when the index is bad. This is slow, and it is where the finds are.
+- **Walk the page.** Turn the images one by one when the index is bad. Indexes skip whole lines, and a household can continue on the next sheet. This is slow, and it is where the finds are.
+- **Read a file from the first page to the last.** A pension or citizenship file holds several people's testimony. Keep apart what each one swore, and what a clerk only copied.
+- **Find the second copy.** The state and the church often both wrote it down, or the parish sent a copy to the bishop. The copy may survive, or say more.
 - **Go to the other side of the ocean** only when you have a town. Citizenship papers, ship lists after 1906, church marriage books, draft cards, and obituaries in the old-country language name the town.
 - **Read what machines read badly.** Old print has a long s that looks like an f. Search `fon` for `son`.
 
@@ -63,6 +91,15 @@ A parent link needs its own evidence. A birth date does not prove a parent. Cite
 - **Women.** Look in their father's will, their husband's pension, their children's death certificates, and their church.
 - **Adoption and unknown fathers.** Show the parents who raised the person and say what is known. Ask the person how the family wants it told. A DNA match can answer this, and it can also hurt someone living, so talk before you look.
 
+## DNA
+
+It can settle an unknown father, and it can tell someone living a thing they never asked to know. Agree with the person first what they want to learn.
+- Each adult decides about their own test, in their own account. Nobody tests in secret.
+- Raw files, match names and match lists never go into the repository or on the site. Say "a DNA comparison supports this" and grade it probable.
+- A percentage of a country does not name an ancestor. A shared last name in a match list is a lead.
+- An amount of shared DNA fits several relationships. Look them up in the [Shared cM tool](https://dnapainter.com/tools/sharedcmv4), then prove one of them on paper.
+- Compare with someone who descends through only that branch. Distant cousins may share nothing at all, so one empty result rules nothing out.
+
 ## The log
 
 `research/log.md`, newest at the top, one row each:
@@ -70,6 +107,16 @@ A parent link needs its own evidence. A birth date does not prove a parent. Cite
 ```text
 | 2026-12-26 | Who were Anna's parents? | FamilySearch, Lowell marriages 1890-1895, images 40-112 | Not there. 1894 is missing from the film | St Patrick's parish book |
 ```
+
+Write down a reading that you later took back, and why. Otherwise the next session will find it again and believe it.
+
+## Records you can only see in person
+
+When something is on film at a FamilySearch center or in an archive's reading room, do not send the person there with a vague idea. Collect these until there are enough for one trip, then make **one printable page**: the question, the exact film or box and image number, what the entry should look like, and what to photograph (the title page, the whole page, then the entry). Check the opening hours and whether they must book.
+
+## Working with helpers
+
+If you can run several AI helpers at once, split by family line or by question, never two on one ancestor. Only one of them uses the signed-in browser at a time. Each hands back sources, facts, empty searches and doubts, and one session, yours, checks the finds, gives out the source numbers and writes to `family/`. What a helper reports is a claim until you have looked at the page.
 
 ## When to stop
 

@@ -45,7 +45,7 @@ Ask in small groups, and take "I don't know" as an answer. Write everything to `
 5. Show the person the site as soon as there are grandparents and great-grandparents with records. Seeing it makes people remember things. Do not wait until it is finished, because it never is.
 
 ### 5. Go deeper
-Work in passes. Each pass takes one open question, tries at least three different kinds of record, and ends with a sourced answer or a named next record. Log every search in `research/log.md`, **the empty ones too**. Keep `research/queue.md` in order of what is most likely to pay off.
+Work in passes. `npm run gaps` shows what is missing, nearest first. Each pass takes one open question, tries at least three different kinds of record, and ends with a sourced answer or a named next record. Log every search in `research/log.md`, **the empty ones too**. Keep `research/queue.md` in order of what is most likely to pay off. Turn the hardest gaps into open questions on the site, told as a trail of evidence, because relatives answer those.
 
 ### 6. Make it theirs
 Ask: **"Use this design in your family's own colors, or design something of your own?"** Either is fine. [guide/stories-and-design.md](guide/stories-and-design.md) says how to do both. Do this once there are true stories to draw from, not before.
@@ -81,6 +81,7 @@ Follow [guide/publish.md](guide/publish.md). Tell the person plainly who will be
 - `family/*.json` is the source of truth. `src/` and `tools/` hold nothing about the family.
 - After every batch of changes run `npm test`, and look at the page on a wide screen and a phone. Then commit. Small steps, always working.
 - Search `research/log.md` before you search a source, so that nobody looks twice.
+- Keep one queue, one log and one brief. Rewrite an old note instead of adding a second one beside it.
 - Put decisions the person makes into `research/brief.md`, so the next session knows them.
 
 ## Talking to the person
@@ -101,6 +102,7 @@ src/        the site          assets/  map, flags and type          tools/, test
 |---|---|
 | `npm run dev` | Shows the site at http://localhost:4190. Reload after a change. |
 | `npm run begin -- "Name" "Title"` | Clears the example and starts an empty atlas. Works once. |
+| `npm run gaps` | Lists missing parents, weak links and open questions, nearest first |
 | `npm run images` | Makes the site's pictures from `records/` |
 | `npm test` | Checks the data, then reads every page in Chrome |
 | `npm run build` | Writes the finished site to `dist/` |

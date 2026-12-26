@@ -57,7 +57,7 @@ function lifePanel(id, slug) {
       }
       if (scan && scan !== lastScan) {
         const tiles = node.querySelector(".tiles");
-        tiles.before(clipping(scan, allScans, false, docs[scan].cat + " · " + docs[scan].y));
+        tiles.before(clipping(scan, allScans, false, kindOf(docs[scan])));
         tiles.querySelector('[data-source="' + scan + '"]').remove();
         if (!tiles.firstChild) tiles.remove();
       }
@@ -82,6 +82,9 @@ function lifePanel(id, slug) {
       parentsOf(id).map((k) => personCard(k, capital(roleOf(k)))),
       partner && personCard(partner, children.length > 1 ? "Children with" : "Child with"),
       children.map((k) => personCard(k, "Child"))),
+    p.relatives?.length > 0 && el("section", "around", kicker("Also in this family"), p.relatives.map((r) =>
+      el("div", "relative", el("small", "", r.as), el("strong", "", r.name), el("small", "", r.life, r.c !== "P" && grade(r.c)),
+        r.t && prose(r.t), el("div", "tiles", r.src.map((k) => sourceTile(k, r.src)))))),
     next && button("Continue with " + people[next].name, () => go("person-" + next), "continue", el("small", "", "Continue with"), el("strong", "", people[next].name), icon("next")));
 
   // On a wide screen the map and the record stay beside the text and follow it.
@@ -93,7 +96,7 @@ function lifePanel(id, slug) {
     at = (at + step + shown.length) % shown.length;
     const k = shown[at];
     desk.replaceChildren(clipping(k, allScans, true),
-      el("div", "desk-foot", el("span", "", docs[k].cat + " · " + docs[k].y),
+      el("div", "desk-foot", el("span", "", kindOf(docs[k])),
         shown.length > 1 && el("span", "desk-turn", button("Previous record", () => lay(-1), "", icon("prev")), at + 1 + "/" + shown.length,
           button("Next record", () => lay(1), "", icon("next")))));
   };

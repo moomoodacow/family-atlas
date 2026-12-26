@@ -31,6 +31,8 @@ Give the person this list in this order. Stop where they want to stop.
 
 Local libraries often give free access to Ancestry Library Edition, Fold3 or newspapers. Ask the person whether they have a card.
 
+**Then report once, in a short list:** each site, whether you are signed in, and what you could actually open on it. "Ancestry: signed in, images open. Fold3: signed in, asks to upgrade." Put it in `research/brief.md` with the date. It saves the next session an hour, and it tells the person exactly what to fix.
+
 ## The 14-day plan
 
 A trial is two weeks, so do the free work first and start it when there is a list of things to look up.

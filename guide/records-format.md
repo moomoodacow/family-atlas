@@ -35,9 +35,16 @@ IDs are yours to choose: lowercase letters, digits and `_`. Do not change one la
 | `alt` | Other spellings, so that search finds them |
 | `married` | `true` when only a wife's married name is known. It shows as Hana (Okada) |
 | `surname` | Only when the last name has several words, such as `"de la Cruz"` |
+| `relatives` | Brothers, sisters, other wives and husbands who are worth knowing. See below |
 | `as` | Only when "father" or "mother" is wrong, such as `"adoptive mother"` |
 
 **A fact** has `y` (year, for the order), `t` (text), `c` (grade) and `src` (one or more sources). `date` is the wording shown. Use `"about": true` when there is only an approximate year. When there is none, use `"undated": true` and a `y` that only puts it in the right place in the order. Readers never see that year. Mark one fact `birth` and one `death`. `place` is a key from `atlas.json`.
+
+**Relatives.** The tree is direct ancestors only. Someone beside the line can still matter, and goes at the foot of the life they belong to, without a page of their own:
+```json
+"relatives": [{ "as": "Sister", "name": "Ann Harlow", "life": "born about 1885", "c": "P", "src": ["harlow_1901"], "t": "At 16 she kept the house." }]
+```
+`life` must show a death, or a birth more than 100 years ago. `t` is optional.
 
 **A living person** is only this, and the check refuses more:
 ```json
@@ -67,14 +74,17 @@ One name is enough for someone who only had one, or whose other names were never
 | `p` | The people it is about |
 | `note` | What this record tells us, in one or two sentences |
 | `cite` | Enough to find the page again when the link is dead: collection, volume, page, image, line |
-| `read` | How you read it: `image` (the page on a screen), `paper` (you or the person held it, or stood at the stone), `index`, `web`, `tree` (an online tree), `told` (at home). Be honest. A fact resting only on `tree` or `told` cannot be proven |
+| `read` | How you read it: `image` (the page on a screen), `paper` (you or the person held it, or stood at the stone), `index`, `web`, `tree` (an online tree), `told` (at home), `context` (a picture of the time that does not show the family). Be honest. A fact resting only on `tree` or `told` cannot be proven, and nothing can rest on `context` alone |
 | `url` | The page itself. Needed unless there is a scan, or `read` is `paper` or `told`. Never make one up |
 | `compare` | Other source ids to show beside this one, for a conflict or a rejected namesake |
 | `transcription` | The words on the page. Add `"transcriptionExcerpt": true` if it is a part |
+| `translation` | The same words in English. Search finds both |
 
 **Pictures.** Save the original in `records/`, name it in `original`, set `"scan": true`, and run `npm run images`.
 - `crop`: `[left, top, right, bottom]` from 0 to 1, to cut away the browser or a neighboring page.
 - `focus`: `[across, down, zoom]`, where the entry sits on the page. The small picture and "Go to the entry" both use it.
+- `spots`: more places worth finding, each a button beside the page: `[["His trade", 0.4, 0.6, 3.4], ["Signature", 0.5, 0.8, 3, 2]]`. The fifth number is the page.
+- **Several pages, or a front and a back**: make `original` a list, `["shed.jpg", "shed_back.jpg"]`. Then `crop` applies to all of them, `focus` to the first.
 
 Leave `scan` out for a record that you may only link to.
 
@@ -84,8 +94,19 @@ Leave `scan` out for a record that you may only link to.
 - `places`: `"whitby": ["Whitby, Yorkshire", -0.615, 54.486, "GB-ENG"]`, which is name, **longitude**, latitude, and a two-letter country code (`GB-ENG`, `GB-SCT`, `GB-WLS`, `GB-NIR` for the United Kingdom) or `null`. For a whole state or region, use its middle. Look at each new place on the map, because swapped numbers are the usual mistake. The flag is today's. Say in the text what the place was called then.
 - `stories`: see below
 - `featured`: up to three story ids for the top of the People page. Each needs a `pic`
-- `notes`: open questions, each with `id`, `title`, `people`, `have` (what we know) and `next` (the record that would settle it)
+- `notes`: open questions, each with `id`, `title`, `people`, a `trail`, `next` (the record that would settle it) and, if it helps, `ask` (what might be in a drawer at home)
 - `about`: the short texts under the questions. Keep them true for this family
+
+**An open question** shows its evidence step by step. `src` can be empty for a step that is only reasoning:
+```json
+{ "id": "edith", "title": "Which Edith Varley came to Gloucester?", "people": ["edith"],
+  "trail": [
+    { "t": "In 1930 she told the census that she was 37 and born in England.", "src": ["census_1930"] },
+    { "t": "Whitby had two girls of that name. One was buried at five.", "src": ["varley_burial"] }
+  ],
+  "next": "The marriage certificate of 7 June 1919 should name her parents.",
+  "ask": "A letter with an English stamp." }
+```
 
 **A story** sits inside one person's life, in dated passages:
 ```json

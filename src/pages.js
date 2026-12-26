@@ -29,7 +29,7 @@ function peoplePage() {
         told.length > 0 && el("small", "told", icon("star"), told.join(" · "))), icon("next"));
     b.dataset.person = id;
     const from = p.origin?.country;
-    const words = [p.name, p.alt, from && countryName(from), p.life, position(id), told, o?.label, life.map((r) => [r.date, r.place && placeName(r.place)])];
+    const words = [p.name, p.alt, from && countryName(from), p.life, position(id), told, o?.label, life.map((r) => [r.date, r.place && placeName(r.place)]), p.relatives?.map((r) => r.name)];
     return { b, words, from, depth: lineage(id).length - 1 };
   });
   const groups = [...new Set(rows.map((r) => r.depth))].sort((a, b) => a - b).map((depth) => {
@@ -175,7 +175,7 @@ function placesPage(person, slug, placeKey) {
     strip.querySelectorAll("button").forEach((b, k) => b.setAttribute("aria-current", String(k === i)));
     const b = strip.children[i];
     strip.scrollTo({ left: b.offsetLeft - strip.clientWidth / 2 + b.clientWidth / 2, behavior: now ? "instant" : "smooth" });
-    const scan = scansOf(sourcesOf(r))[0];
+    const scan = recordsOf(sourcesOf(r))[0];
     card.replaceChildren(
       el("div", "", kicker(r.date + " · " + placeName(r.place)), el("strong", "", gist(r)),
         el("p", "", r.title ? gist({ t: r.t }) : plain(r.t).slice(gist(r).length).trim()),
@@ -263,10 +263,11 @@ let recordFilter = "";
 function documentsPage() {
   const mine = D.filter((d) => d.read !== "tree" && d.p.some(inLine)).sort((a, b) => a.y - b.y);
   const kinds = { Census: /census/i, Newspapers: /newspaper|obituary/i, Marriages: /marriage|divorce/i, Arrivals: /passenger|natural|immigra/i, "Army and draft": /draft|military/i, "Church books": /church|parish|baptism/i, "Wills and graves": /probate|will|cemetery|grave|death/i, Photographs: /photo|portrait/i, "Told at home": /family account/i };
+  const isKind = (d, k) => (k === "Of the time" ? d.read === "context" : d.read !== "context" && kinds[k].test(d.cat));
   if (!mine.length) return nothingYet("Documents", "Every record will appear here, with what it proves.");
   const grid = el("div", "record-grid"), chips = el("div", "chips");
   const draw = () => {
-    const list = mine.filter((d) => !recordFilter || kinds[recordFilter].test(d.cat));
+    const list = mine.filter((d) => !recordFilter || isKind(d, recordFilter));
     const order = list.map((d) => d.id);
     grid.replaceChildren(...list.map((d) => {
       const b = button("Open " + d.title, () => openRecord(d.id, order), "record-card",
@@ -277,7 +278,7 @@ function documentsPage() {
     }));
     chips.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.kind === recordFilter)));
   };
-  chips.append(...["", ...Object.keys(kinds).filter((k) => mine.some((d) => kinds[k].test(d.cat)))].map((k) => {
+  chips.append(...["", ...[...Object.keys(kinds), "Of the time"].filter((k) => mine.some((d) => isKind(d, k)))].map((k) => {
     const b = button(k || "All", () => ((recordFilter = k), draw()));
     b.dataset.kind = k;
     return b;
@@ -291,7 +292,8 @@ function questionsPage(noteId) {
   const page = el("div", "page questions-page", el("header", "page-head", el("h1", "", "What we do not know yet"), el("p", "", "A photograph, a letter or a funeral card at home could settle one of these.")),
     el("div", "questions", notes.map((n) => {
       const d = el("details", "", el("summary", "", el("span", "", n.title), icon("plus")),
-        el("div", "answer", el("section", "", kicker("What we have"), el("p", "", n.have)), el("section", "", kicker("What would settle it"), el("p", "", n.next)),
+        el("ol", "evidence", n.trail.map((s) => el("li", "", prose(s.t), s.src.length > 0 && el("div", "tiles", s.src.map((k) => sourceTile(k, unique(n.trail.flatMap((x) => x.src)))))))),
+        el("div", "answer", el("section", "", kicker("What would settle it"), prose(n.next)), n.ask && el("section", "", kicker("Could it be at home?"), prose(n.ask)),
           el("div", "kin", n.people.map((k) => personCard(k)))));
       d.id = "note-" + n.id;
       d.open = n.id === noteId;
@@ -317,9 +319,10 @@ function openSearch() {
     const used = new Set(P.flatMap((p) => (p.living ? [] : lifeOf(p.id).map((r) => r.place))));
     const groups = [
       group("People", P.filter((p) => hit(p.name, p.alt, p.life)).map((p) => row(p.name, [p.life, position(p.id)].filter(Boolean).join(" · "), () => go(p.living ? "" : "person-" + p.id)))),
+      group("Around the family", P.flatMap((p) => (p.relatives || []).filter((r) => hit(r.name, r.life)).map((r) => row(r.name, r.life + " · " + r.as + ", in " + p.name + "’s life", () => go("person-" + p.id))))),
       group("Stories", stories.filter((s) => hit(s.title, ...s.parts.map((x) => (x.h || "") + " " + plain(x.t)))).map((s) => row(s.title, people[s.person].name, () => go("story-" + s.id), docs[s.pic]?.thumb))),
       group("Places", Object.keys(places).filter((k) => used.has(k) && hit(places[k][0])).map((k) => row(places[k][0], "", () => go("place-" + k)))),
-      group("Documents", D.filter((d) => hit(d.title, d.note, d.y, d.cat, d.transcription)).map((d) => row(d.title, d.cat + (d.read === "tree" ? "" : " · " + d.y), () => openRecord(d.id, [d.id]), d.thumb))),
+      group("Documents", D.filter((d) => hit(d.title, d.note, d.y, d.cat, d.transcription, d.translation)).map((d) => row(d.title, kindOf(d), () => openRecord(d.id, [d.id]), d.thumb))),
     ].filter(Boolean);
     out.replaceChildren(...(groups.length ? groups : [el("p", "", "Nothing matches. Try a shorter word or another spelling.")]));
   };
