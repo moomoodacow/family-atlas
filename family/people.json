@@ -1,0 +1,464 @@
+[
+ {
+  "id": "mira",
+  "name": "Mira",
+  "living": true,
+  "parents": [
+   "daniel",
+   "naomi"
+  ]
+ },
+ {
+  "id": "daniel",
+  "name": "Daniel",
+  "living": true,
+  "parents": [
+   "walter",
+   "grace"
+  ]
+ },
+ {
+  "id": "naomi",
+  "name": "Naomi",
+  "living": true,
+  "parents": [
+   "kenji",
+   "rose"
+  ]
+ },
+ {
+  "id": "walter",
+  "name": "Walter Harlow",
+  "life": "1921–1998",
+  "conf": "P",
+  "parents": [
+   "josiah",
+   "edith"
+  ],
+  "origin": {
+   "place": "Massachusetts",
+   "country": "US"
+  },
+  "lead": "Walter finished the last wooden boat his father started. He kept the half-model over the kitchen door.",
+  "facts": [
+   {
+    "y": 1921,
+    "c": "P",
+    "src": [
+     "census_1930",
+     "harlow_stone"
+    ],
+    "t": "Walter was born in Gloucester, the only child in the house in 1930.",
+    "date": "3 May 1921",
+    "birth": true,
+    "place": "gloucester"
+   },
+   {
+    "y": 1930,
+    "c": "P",
+    "src": [
+     "census_1930"
+    ],
+    "t": "At eight he could read and write and was at school. The house on the page is rented for 18 dollars a month.",
+    "date": "9 April 1930",
+    "place": "gloucester"
+   },
+   {
+    "y": 1998,
+    "c": "P",
+    "src": [
+     "harlow_stone"
+    ],
+    "t": "Walter died at 77 and shares a stone with [Grace](grace).",
+    "date": "11 October 1998",
+    "death": true,
+    "place": "gloucester"
+   }
+  ]
+ },
+ {
+  "id": "grace",
+  "name": "Grace Pender",
+  "life": "1925–2009",
+  "conf": "P",
+  "parents": [],
+  "gap": "No record found so far names her parents. Her marriage certificate should.",
+  "lead": "Grace signed for every delivery at the boatyard. Her handwriting is on more of its papers than anyone’s.",
+  "facts": [
+   {
+    "y": 1925,
+    "c": "P",
+    "src": [
+     "harlow_stone"
+    ],
+    "t": "The stone gives her day of birth and the name Pender.",
+    "date": "19 January 1925",
+    "birth": true
+   },
+   {
+    "y": 1951,
+    "c": "F",
+    "src": [
+     "told_daniel"
+    ],
+    "t": "Family says she ran the yard’s books alone after [Josiah](josiah) died.",
+    "place": "gloucester"
+   },
+   {
+    "y": 2009,
+    "c": "P",
+    "src": [
+     "harlow_stone"
+    ],
+    "t": "Grace died at 84.",
+    "date": "2 June 2009",
+    "death": true,
+    "place": "gloucester"
+   }
+  ]
+ },
+ {
+  "id": "kenji",
+  "name": "Kenji Okada",
+  "life": "1919–2003",
+  "conf": "P",
+  "parents": [
+   "shigeru",
+   "hana"
+  ],
+  "origin": {
+   "place": "California",
+   "country": "US"
+  },
+  "lead": "Kenji was born beside the abalone sheds of Monterey. At 23 he was given a family number and put on a train to the desert.",
+  "facts": [
+   {
+    "y": 1919,
+    "c": "P",
+    "src": [
+     "census_1940",
+     "okada_stone"
+    ],
+    "t": "Kenji was born in Monterey, so he was an American citizen from his first day.",
+    "date": "30 July 1919",
+    "birth": true,
+    "place": "monterey"
+   },
+   {
+    "y": 1940,
+    "c": "P",
+    "src": [
+     "census_1940"
+    ],
+    "t": "He was 20 and worked as a boat mechanic. His parents could not become citizens under the law of the time.",
+    "date": "6 April 1940",
+    "place": "monterey"
+   },
+   {
+    "y": 2003,
+    "c": "P",
+    "src": [
+     "okada_stone"
+    ],
+    "t": "Kenji died at 83.",
+    "date": "14 March 2003",
+    "death": true,
+    "place": "monterey"
+   }
+  ]
+ },
+ {
+  "id": "rose",
+  "name": "Rose Tessier",
+  "life": "1923–1987",
+  "conf": "P",
+  "parents": [
+   "emile",
+   null
+  ],
+  "origin": {
+   "place": "Massachusetts",
+   "country": "US"
+  },
+  "gap": "Her mother’s name is not on any page found so far.",
+  "lead": "Rose grew up speaking French in a Massachusetts mill town and moved to California alone at 24.",
+  "facts": [
+   {
+    "y": 1923,
+    "c": "P",
+    "src": [
+     "okada_stone",
+     "mill_1922"
+    ],
+    "t": "Rose was born in Lowell, a year after her father appears in the mill’s street.",
+    "date": "8 December 1923",
+    "birth": true,
+    "place": "lowell"
+   },
+   {
+    "y": 1987,
+    "c": "P",
+    "src": [
+     "okada_stone"
+    ],
+    "t": "Rose died at 63.",
+    "date": "21 May 1987",
+    "death": true,
+    "place": "monterey"
+   }
+  ]
+ },
+ {
+  "id": "josiah",
+  "name": "Josiah Harlow",
+  "life": "1889–1951",
+  "conf": "P",
+  "parents": [
+   "amos",
+   null
+  ],
+  "origin": {
+   "place": "Whitby",
+   "country": "GB-ENG"
+  },
+  "gap": "His mother is missing from the 1901 page. Amos is written down as a widower.",
+  "lead": "Josiah crossed the Atlantic with a boatbuilder’s tools and built his last hull an ocean away from the harbor where he learned.",
+  "facts": [
+   {
+    "y": 1889,
+    "c": "P",
+    "src": [
+     "natz_1918",
+     "harlow_1901"
+    ],
+    "t": "His own citizenship paper gives the day and the town. The census of 1901 agrees on the year.",
+    "date": "12 February 1889",
+    "birth": true,
+    "place": "whitby"
+   },
+   {
+    "y": 1919,
+    "c": "P",
+    "src": [
+     "marriage_1919"
+    ],
+    "t": "Josiah married [Edith Varley](edith).",
+    "date": "7 June 1919",
+    "place": "gloucester"
+   },
+   {
+    "y": 1951,
+    "c": "P",
+    "src": [
+     "harlow_stone"
+    ],
+    "t": "Josiah died at 62.",
+    "date": "28 November 1951",
+    "death": true,
+    "place": "gloucester"
+   }
+  ]
+ },
+ {
+  "id": "edith",
+  "name": "Edith Varley",
+  "life": "about 1893–1970",
+  "conf": "B",
+  "parents": [],
+  "origin": {
+   "place": "England",
+   "country": "GB-ENG"
+  },
+  "lead": "Edith’s marriage gives no birthplace, and two girls of her name were born in the same Yorkshire town.",
+  "facts": [
+   {
+    "y": 1893,
+    "c": "B",
+    "src": [
+     "census_1930",
+     "varley_burial"
+    ],
+    "t": "The census of 1930 says that she was 37 and born in England. One Edith Varley of Whitby was buried at five, so she cannot be that girl.",
+    "birth": true,
+    "about": true,
+    "place": "whitby"
+   },
+   {
+    "y": 1970,
+    "c": "P",
+    "src": [
+     "harlow_stone"
+    ],
+    "t": "Edith died in 1970. The stone gives no day.",
+    "date": "1970",
+    "death": true,
+    "place": "gloucester"
+   }
+  ]
+ },
+ {
+  "id": "amos",
+  "name": "Amos Harlow",
+  "life": "about 1852–after 1901",
+  "conf": "B",
+  "parents": [],
+  "origin": {
+   "place": "Whitby",
+   "country": "GB-ENG"
+  },
+  "lead": "Amos was a widowed shipwright with three children at home and a trade that iron ships were ending.",
+  "facts": [
+   {
+    "y": 1852,
+    "c": "B",
+    "src": [
+     "harlow_1901"
+    ],
+    "t": "He gave his age as 49 in 1901.",
+    "birth": true,
+    "about": true,
+    "place": "whitby"
+   },
+   {
+    "y": 1901,
+    "c": "P",
+    "src": [
+     "harlow_1901"
+    ],
+    "t": "Amos is head of the house, a widower and a shipwright. [Josiah](josiah), 12, is his son.",
+    "date": "31 March 1901",
+    "place": "whitby"
+   },
+   {
+    "y": 1919,
+    "c": "U",
+    "src": [
+     "tree_harlow"
+    ],
+    "t": "An online tree says that he died this year. It gives no source, so the atlas does not use it."
+   }
+  ]
+ },
+ {
+  "id": "shigeru",
+  "name": "Shigeru Okada",
+  "life": "1888–1962",
+  "conf": "P",
+  "parents": [],
+  "origin": {
+   "place": "Mio, Wakayama",
+   "country": "JP"
+  },
+  "gap": "His village register names his parents, but the copy we have stops at his own entry.",
+  "lead": "Shigeru came to dive for abalone in cold water. He lost the boats in 1942 and started again at 57.",
+  "facts": [
+   {
+    "y": 1888,
+    "c": "P",
+    "src": [
+     "okada_1907",
+     "register_okada"
+    ],
+    "t": "The family register of his village and the arrival list agree.",
+    "date": "5 October 1888",
+    "birth": true,
+    "place": "mio"
+   },
+   {
+    "y": 1962,
+    "c": "P",
+    "src": [
+     "okada_obituary",
+     "okada_stone"
+    ],
+    "t": "Shigeru died at 73. The newspaper calls him one of the last of the helmet divers.",
+    "date": "17 February 1962",
+    "death": true,
+    "place": "monterey"
+   }
+  ]
+ },
+ {
+  "id": "hana",
+  "name": "Hana Okada",
+  "life": "1897–1979",
+  "conf": "P",
+  "parents": [],
+  "origin": {
+   "place": "Japan",
+   "country": "JP"
+  },
+  "married": true,
+  "lead": "Hana signed the camp’s forms for the whole family, in English, because she was the one who had learned to write it.",
+  "facts": [
+   {
+    "y": 1897,
+    "c": "P",
+    "src": [
+     "census_1940",
+     "okada_stone"
+    ],
+    "t": "Hana was born in Japan. Neither page names the place.",
+    "date": "22 April 1897",
+    "birth": true
+   },
+   {
+    "y": 1979,
+    "c": "P",
+    "src": [
+     "okada_stone"
+    ],
+    "t": "Hana died at 82.",
+    "date": "1 September 1979",
+    "death": true,
+    "place": "monterey"
+   }
+  ]
+ },
+ {
+  "id": "emile",
+  "name": "Émile Tessier",
+  "life": "1890–1944",
+  "conf": "P",
+  "parents": [],
+  "alt": "Emil Tecier, Tessie",
+  "origin": {
+   "place": "Saint-Hyacinthe",
+   "country": "CA"
+  },
+  "lead": "Émile went south from Québec to the cotton mills with his name spelled a new way on every page.",
+  "facts": [
+   {
+    "y": 1890,
+    "c": "P",
+    "src": [
+     "baptism_1890"
+    ],
+    "t": "Émile was baptized the day after he was born. The priest wrote the parents’ names, but the ink has gone at the fold.",
+    "date": "16 August 1890",
+    "birth": true,
+    "place": "sthyacinthe"
+   },
+   {
+    "y": 1922,
+    "c": "B",
+    "src": [
+     "mill_1922"
+    ],
+    "t": "“Emil Tecier, loomfixer” is probably Émile. The street is the one on his burial record.",
+    "place": "lowell"
+   },
+   {
+    "y": 1944,
+    "c": "P",
+    "src": [
+     "burial_1944"
+    ],
+    "t": "Émile was buried from the French parish at 53.",
+    "date": "9 January 1944",
+    "death": true,
+    "place": "lowell"
+   }
+  ]
+ }
+]

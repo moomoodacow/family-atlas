@@ -1,0 +1,66 @@
+# Stories and design
+
+## Writing
+
+Someone's aunt will read this on a phone. Give her a person, not a report.
+
+- **Start with the moment, not the birth.** "Josiah was 22 when the ship reached Boston" is better than "Josiah was born in 1889".
+- **Let the record supply the detail.** Eleven pounds. Line 7. A cousin's address. The small true thing does more than any adjective.
+- **Short.** One idea to a sentence, two to four sentences to a passage, three to six passages to a story. If the map, the flag or the picture already says it, take the words out.
+- **Say what you do not know**, in the same calm voice. "The list does not say who met him."
+- **No invented feelings.** Never "he must have been afraid". Say what he did, and let the reader feel it.
+- **History only where it touches them.** One sentence on why the boatyards closed, with its own source.
+- **Hard things plainly.** Who did what to whom, by name, and who says so. No excuses and no verdicts.
+- **Avoid** "little did they know", "a testament to", "rich tapestry", exclamation points and long dashes. Read it out loud.
+
+What makes a story? A choice, a loss, a move, a fight with an office, a trade, a kindness, or one object that survived. Not everyone has one. A person with three good facts and an honest gap is fine.
+
+Ask the person to read each story. They will hear what is wrong.
+
+## The look: ask first
+
+"Use this design in your family's own colors, or design something of your own?"
+
+### Use this design
+
+It is built so that the family does the talking: the tree fills the screen, every life opens beside it, every sentence has its record one tap away. Two files make it theirs.
+
+**Find the idea in a true story.** Go through the research with the person and look for:
+- what the last names mean, if a good source says so
+- the trades: nets, looms, mines, bakeries, the railroad
+- the places: the color of the stone, the sea, the field, the church door
+- one object: a half-model, a rolling pin, a quilt, a ship's flag
+- something the two sides of the family share
+
+Offer **three ideas**, one line each, with the record or story behind each. They pick. Write the reason in `brand.json` under `why`. If you cannot say why in one sentence, the idea is not theirs yet.
+
+**About a family crest.** Coats of arms were granted to one person, not to a last name. The ones that shops sell for a surname are almost never the family's. Use one only if a record joins it to a direct ancestor. If not, make a new mark that is honestly theirs, and tell them why it is better.
+
+**Colors**, in `family/brand.json`. A new atlas starts plain and gray on purpose:
+
+| | |
+|---|---|
+| `paper` | The page. Light and a little warm or cool, not white |
+| `ink` | Text and the main dark. Not black |
+| `accent` | Links, the open person, the marks on the map. One strong color |
+| `first`, `second` | The two sides of the tree. Light enough for dark text, and clearly different, also to someone who is color-blind |
+| `land`, `sea` | The map |
+
+Take them from real things: the paint on the hull, the glaze on the bowl. The check refuses colors that are hard to read.
+
+**The mark**, `family/mark.svg`: a square drawing with a `viewBox` of `0 0 48 48`, two or three colors, readable at 16 pixels. One shape. It is the home button and the tab icon. Look at it small before you show it.
+
+### Design something of your own
+
+Keep `family/` and `tools/assemble.cjs`, which checks the data, and replace `src/`. Ask what they love: a book, a map, a museum, a scrapbook. Whatever the form, keep these, because readers miss them when they are gone:
+- The first screen is the family, not an introduction.
+- On a phone, everything works with a thumb. A wide tree swipes sideways, and shows that it does.
+- Every claim opens its source in one tap, and the reader comes back to the same spot.
+- Certainty shows quietly: a word or a dot, not a warning.
+- Every person, story, place and record has its own link.
+- Gaps are visible. An empty space with a question mark brings in more answers from relatives than any text.
+- No sign-up, no tracking, nothing loaded from other companies.
+
+## Look at it
+
+After each change, open it on a wide screen and at 390 pixels, and check the tree, one life, one map with a crossing, and one document. Read every name on the tree. Then ask the person to try it on their own phone without help and watch where they stop.

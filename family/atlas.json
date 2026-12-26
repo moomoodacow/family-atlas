@@ -1,0 +1,243 @@
+{
+ "example": true,
+ "title": "The Harlow and Okada atlas",
+ "subject": "Mira’s family",
+ "start": "mira",
+ "places": {
+  "whitby": [
+   "Whitby, Yorkshire",
+   -0.615,
+   54.486,
+   "GB-ENG"
+  ],
+  "liverpool": [
+   "Liverpool",
+   -2.99,
+   53.41,
+   "GB-ENG"
+  ],
+  "boston": [
+   "Boston, Massachusetts",
+   -71.06,
+   42.36,
+   "US"
+  ],
+  "gloucester": [
+   "Gloucester, Massachusetts",
+   -70.66,
+   42.62,
+   "US"
+  ],
+  "lowell": [
+   "Lowell, Massachusetts",
+   -71.32,
+   42.63,
+   "US"
+  ],
+  "sthyacinthe": [
+   "Saint-Hyacinthe, Québec",
+   -72.95,
+   45.63,
+   "CA"
+  ],
+  "mio": [
+   "Mio, Wakayama",
+   135.1,
+   33.9,
+   "JP"
+  ],
+  "yokohama": [
+   "Yokohama",
+   139.64,
+   35.45,
+   "JP"
+  ],
+  "sanfrancisco": [
+   "San Francisco, California",
+   -122.42,
+   37.77,
+   "US"
+  ],
+  "monterey": [
+   "Monterey, California",
+   -121.89,
+   36.6,
+   "US"
+  ],
+  "salinas": [
+   "Salinas, California",
+   -121.66,
+   36.68,
+   "US"
+  ],
+  "poston": [
+   "Poston, Arizona",
+   -114.4,
+   33.99,
+   "US"
+  ]
+ },
+ "featured": [
+  "the-last-hull",
+  "family-14207"
+ ],
+ "stories": [
+  {
+   "id": "the-last-hull",
+   "person": "josiah",
+   "title": "Eleven pounds and a trade",
+   "c": "P",
+   "pic": "shed_1934",
+   "parts": [
+    {
+     "y": 1911,
+     "date": "23 April 1911",
+     "place": "boston",
+     "src": [
+      "passenger_1911"
+     ],
+     "t": "Josiah was 22 when the ship reached Boston. The list gives his trade as boatbuilder and his money as 11 pounds. His father [Amos](amos) had built ships in Whitby until iron took the work.",
+     "from": "liverpool"
+    },
+    {
+     "y": 1918,
+     "date": "4 March 1918",
+     "h": "A day he did not forget",
+     "place": "gloucester",
+     "src": [
+      "natz_1918"
+     ],
+     "t": "Seven years later he swore an oath in Essex County. He gave the clerk the exact day he was born and the exact day he landed, and the ship’s list agrees with him."
+    },
+    {
+     "y": 1930,
+     "date": "9 April 1930",
+     "h": "His own shop",
+     "place": "gloucester",
+     "src": [
+      "census_1930"
+     ],
+     "t": "By 1930 the shop was his own. [Edith](edith) kept the house, and [Walter](walter), 8, was at school."
+    },
+    {
+     "y": 1934,
+     "date": "1934",
+     "h": "The last hull",
+     "place": "gloucester",
+     "src": [
+      "shed_1934",
+      "told_daniel"
+     ],
+     "t": "“The last one”, says the back of the picture. Daniel remembers the half-model of this boat over the kitchen door.",
+     "c": "F"
+    }
+   ]
+  },
+  {
+   "id": "family-14207",
+   "person": "shigeru",
+   "title": "The diver and the number",
+   "c": "P",
+   "pic": "poston_1942",
+   "parts": [
+    {
+     "y": 1907,
+     "date": "9 March 1907",
+     "place": "sanfrancisco",
+     "src": [
+      "okada_1907"
+     ],
+     "t": "Shigeru was 18 and came from Mio, a fishing village. He paid for the passage himself. The list says fisherman. Within a few years he was diving for abalone.",
+     "from": "yokohama"
+    },
+    {
+     "y": 1940,
+     "date": "6 April 1940",
+     "h": "A boat of his own",
+     "place": "monterey",
+     "src": [
+      "census_1940"
+     ],
+     "t": "He owned a boat by 1940. After 33 years in California the census still had to call him an alien, because the law did not let him become a citizen."
+    },
+    {
+     "y": 1942,
+     "date": "After 27 April 1942",
+     "h": "Family 14207",
+     "place": "salinas",
+     "src": [
+      "poston_1942"
+     ],
+     "t": "The army ordered every Japanese family out of Monterey. Shigeru, [Hana](hana) and [Kenji](kenji) became family 14207. They were held first at the Salinas rodeo ground, behind wire."
+    },
+    {
+     "y": 1942,
+     "date": "July 1942",
+     "h": "The desert",
+     "place": "poston",
+     "src": [
+      "poston_1942"
+     ],
+     "t": "Then they were sent to Poston, in the Arizona desert. Kenji was a citizen by birth. It made no difference."
+    },
+    {
+     "y": 1962,
+     "date": "19 February 1962",
+     "h": "What the paper left out",
+     "place": "monterey",
+     "src": [
+      "okada_obituary"
+     ],
+     "t": "The newspaper remembered the copper helmet. It did not mention the camp."
+    }
+   ]
+  }
+ ],
+ "notes": [
+  {
+   "id": "edith",
+   "title": "Which Edith Varley came to Gloucester?",
+   "people": [
+    "edith"
+   ],
+   "have": "She said in 1930 that she was 37 and born in England. Whitby had two girls of that name, and one was buried in 1899. That leaves one fitting birth, and nothing yet that joins it to Gloucester.",
+   "next": "The marriage certificate of 7 June 1919 should name her parents. The town clerk holds it."
+  },
+  {
+   "id": "amos",
+   "title": "When did Amos Harlow die?",
+   "people": [
+    "amos"
+   ],
+   "have": "One online tree says 1919 and gives no source.",
+   "next": "The burial registers of Whitby from 1901 to 1925, read page by page."
+  },
+  {
+   "id": "pender",
+   "title": "Who were Grace Pender’s parents?",
+   "people": [
+    "grace"
+   ],
+   "have": "Only her stone and what her son remembers. No page found so far names them.",
+   "next": "Her marriage certificate, or a funeral card or family Bible at home."
+  }
+ ],
+ "about": [
+  {
+   "title": "Who is here",
+   "text": "The people that one person descends from, and nobody else. A living person is a name on the tree and nothing more."
+  },
+  {
+   "title": "How sure we are",
+   "text": "Proven rests on a record that was read. Probable means that the records fit and one step is missing. A family account was told at home. Unknown is a claim that nobody has backed up."
+  },
+  {
+   "title": "What a dashed line means",
+   "text": "It joins two dated records on the map. It does not claim a route."
+  },
+  {
+   "title": "Who can see it",
+   "text": "Anyone with the address. Search engines are told not to list it."
+  }
+ ]
+}

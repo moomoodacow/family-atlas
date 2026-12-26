@@ -1,0 +1,99 @@
+'use strict';
+// The rules that keep the atlas honest. They run on an example of their own, so they hold for any family.
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const { assemble, check, problems, load, json } = require('../tools/assemble.cjs');
+const { blank } = require('../tools/blank.cjs');
+
+const small = () => ({
+  brand: json('family/brand.json'),
+  people: [
+    { id: 'me', name: 'Ada', living: true, parents: ['dad', 'mum'] },
+    { id: 'dad', name: 'Ben Alder', life: '1900–1970', conf: 'P', parents: [], lead: 'A miller.', facts: [
+      { y: 1900, date: '1 May 1900', birth: true, c: 'P', src: ['cert'], place: 'york', t: 'Born.' },
+      { y: 1970, date: '1970', death: true, c: 'P', src: ['cert'], t: 'Died.' }] },
+    { id: 'mum', name: 'Cora', life: 'living 1920', conf: 'B', parents: ['gran', null], lead: 'One name is enough.', facts: [{ y: 1920, c: 'B', src: ['cert'], t: 'Married [Ben](dad).' }] },
+    { id: 'gran', name: 'Dov Birch', life: 'dates unknown', conf: 'F', parents: [], lead: 'A story.', facts: [{ y: 1880, c: 'F', src: ['told'], t: 'Told.' }] },
+  ],
+  sources: [
+    { id: 'cert', i: 1, y: 1900, cat: 'Birth', title: 'A certificate', p: ['dad'], note: 'It says so.', cite: 'Page 1.', url: 'https://example.com/', read: 'image' },
+    { id: 'told', i: 2, y: 2026, cat: 'Family account', title: 'Told at home', p: ['gran'], note: 'A story.', cite: 'Told by Ada.', read: 'told' },
+  ],
+  atlas: {
+    title: 'Test', subject: 'Ada’s family', start: 'me', places: { york: ['York', -1.08, 53.96, 'GB-ENG'] }, featured: [], about: [],
+    stories: [{ id: 'mill', person: 'dad', title: 'The mill', c: 'P', parts: [{ y: 1920, date: '1920', place: 'york', src: ['cert'], t: 'It ran.' }] }],
+    notes: [{ id: 'who', title: 'Who?', people: ['mum'], have: 'Nothing.', next: 'A record.' }],
+  },
+});
+test('this family passes and becomes a site', () => {
+  const { files } = assemble(), page = files.get('index.html');
+  assert(page.startsWith('<!doctype html>') && !page.includes('@@'));
+  for (const name of files.keys()) assert.match(name, /^(index\.html|(app|map)\.js|app\.css|mark\.svg|flag-[a-z-]+\.svg|fonts\.txt|\w+\.woff2|relief\.webp|v\d+\.jpg|t\d+\.webp)$/);
+  assert(!/"(original|crop)":/.test(files.get('app.js')), 'A path to the originals is in the page');
+});
+test('the small example and an empty atlas pass', () => {
+  check(small());
+  assemble(blank('Ada', 'Test'));
+});
+test('every page tells search engines to stay out, and no robots.txt hides that from them', () => {
+  const [{ source, headers }] = json('vercel.json').headers;
+  assert.equal(source, '/(.*)');
+  assert.match(headers.find((h) => h.key === 'X-Robots-Tag').value, /noindex/);
+  assert(!assemble().files.has('robots.txt'));
+});
+const broken = {
+  'a fact without a source': (d) => (d.people[1].facts[0].src = []),
+  'a source that does not exist': (d) => d.people[1].facts[0].src.push('nothing'),
+  'a fact without a confidence': (d) => delete d.people[1].facts[0].c,
+  'a proven fact that rests on a family story': (d) => (d.people[3].facts[0].c = 'P'),
+  'a proven fact that rests on an online tree': (d) => (d.sources[0].read = 'tree'),
+  'dates for a living person': (d) => (d.people[0].life = '1960'),
+  'a fact for a living person': (d) => (d.people[0].facts = [d.people[1].facts[0]]),
+  'an address for a living person': (d) => (d.people[0].home = 'York'),
+  'someone outside the direct line': (d) => d.people.push({ ...d.people[3], id: 'cousin' }),
+  'a loop in the tree': (d) => (d.people[3].parents = ['me', null]),
+  'a story about an unknown place': (d) => (d.atlas.stories[0].parts[0].place = 'nowhere'),
+  'a passage without a source': (d) => (d.atlas.stories[0].parts[0].src = []),
+  'a link to someone who is not here': (d) => (d.atlas.stories[0].parts[0].t += ' [Someone](nobody)'),
+  'a place with a country that has no flag': (d) => (d.atlas.places.york[3] = 'XX'),
+  'a second death for one person': (d) => d.people[1].facts.push({ ...d.people[1].facts[1] }),
+  'a birth without a date': (d) => delete d.people[1].facts[0].date,
+  'a source that nobody can check': (d) => delete d.sources[0].url,
+  'a story that is proven by a family account': (d) => (d.atlas.stories[0].parts[0].src = ['told']),
+  'a grade that does not exist': (d) => (d.atlas.stories[0].parts[0].c = 'X'),
+  'a story about a living person': (d) => (d.atlas.stories[0].person = 'me'),
+  'a death before the birth': (d) => (d.people[1].facts[1].y = 1890, delete d.people[1].facts[1].date),
+  'a parent younger than the child': (d) => { d.people[1].parents = ['gran', null]; d.people[2].parents = []; Object.assign(d.people[3].facts[0], { y: 1905, birth: true, about: true }); },
+  'a life that disagrees with its facts': (d) => (d.people[1].life = '1880–1970'),
+  'a date that disagrees with its year': (d) => (d.people[1].facts[0].date = '1 May 1911'),
+  'a misspelled field': (d) => (d.people[1].facts[0].plase = 'york'),
+  'a field of the wrong kind': (d) => (d.people[1].facts[0].src = 'cert'),
+  'a story without passages': (d) => delete d.atlas.stories[0].parts,
+  'a question about nobody': (d) => delete d.atlas.notes[0].people,
+  'HTML in the text': (d) => (d.people[1].lead = 'A <b>miller</b>.'),
+  'a question without a next step': (d) => delete d.atlas.notes[0].next,
+  'a Social Security number': (d) => (d.sources[0].note = 'Number 123-45-6789.'),
+  'a Social Security number with spaces': (d) => (d.sources[0].cite = 'Card 123 45 6789.'),
+  'two sides of the tree in one color': (d) => (d.brand = { ...d.brand, second: d.brand.first }),
+  'colors that cannot be read': (d) => (d.brand = { ...d.brand, ink: '#c0b8a0' }),
+};
+for (const [name, change] of Object.entries(broken))
+  test('refuses ' + name, () => {
+    const data = small();
+    change(data);
+    assert.throws(() => check(data), /^(Error: )?\d+ things? to fix in family/);
+  });
+test('lists every problem at once, and says where', () => {
+  const data = small();
+  delete data.people[1].facts[0].c;
+  data.sources[0].url = 'ftp://x';
+  assert.deepEqual(problems(data), ['dad, fact 1: "c" must be P, B, F or U', 'source cert: the link must start with https://']);
+});
+test('the last name of a living person stays out of the site', () => {
+  const data = small();
+  data.people[0].name = 'Ada Secretname';
+  assert(!assemble(data).files.get('app.js').includes('Secretname'));
+});
+test('no living person has more than a name in this atlas', () => {
+  for (const p of load().people.filter((p) => p.living)) assert(!p.facts && !p.life);
+});

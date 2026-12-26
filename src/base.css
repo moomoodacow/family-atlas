@@ -1,0 +1,12 @@
+@font-face { font-family: Album; src: url(./type.woff2) format("woff2"); font-weight: 400 800; font-display: swap }
+@font-face { font-family: Album; src: url(./italic.woff2) format("woff2"); font-style: italic; font-weight: 400 800; font-display: swap }
+@font-face { font-family: Text; src: url(./ui.woff2) format("woff2"); font-weight: 100 1000; font-display: swap }
+:root { --ser: Album, Georgia, serif; --sans: Text, Arial, sans-serif }
+* { box-sizing: border-box }
+body { margin: 0; color: var(--ink); background: var(--paper); font: 16px/1.4 var(--sans) }
+button, input { font: inherit; color: inherit }
+button { cursor: pointer; border: 0; background: none; padding: 0 }
+[hidden] { display: none !important }
+.icon { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; display: block }
+dialog { color: inherit }
+@media (prefers-reduced-motion: reduce) { *, *:before, *:after { animation: none !important; transition: none !important; scroll-behavior: auto !important } }

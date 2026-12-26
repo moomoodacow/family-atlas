@@ -1,0 +1,353 @@
+[
+ {
+  "i": 1,
+  "id": "harlow_1901",
+  "y": 1901,
+  "cat": "Census",
+  "title": "The Harlows of Church Street, Whitby",
+  "p": [
+   "amos",
+   "josiah"
+  ],
+  "note": "Amos, 49, widower, shipwright. Josiah, 12, scholar. No mother is in the house.",
+  "cite": "Invented. 1901 census of England and Wales, Whitby, folio 41, page 9, schedule 52. Read on the page image.",
+  "url": "https://example.com/harlow-1901",
+  "read": "image",
+  "scan": true,
+  "focus": [
+   0.28,
+   0.5,
+   1.9
+  ],
+  "original": "example/harlow_1901.jpg"
+ },
+ {
+  "i": 2,
+  "id": "passenger_1911",
+  "y": 1911,
+  "cat": "Passenger list",
+  "title": "Josiah on the list for Boston",
+  "p": [
+   "josiah"
+  ],
+  "note": "Josiah Harlow, 22, boatbuilder, last home Whitby, going to a cousin at Gloucester. He had 11 pounds.",
+  "cite": "Invented. Passenger list, Liverpool to Boston, arriving 23 April 1911, sheet 14, line 7. Read on the page image.",
+  "url": "https://example.com/passenger-1911",
+  "read": "image",
+  "scan": true,
+  "focus": [
+   0.28,
+   0.6,
+   1.9
+  ],
+  "original": "example/passenger_1911.jpg"
+ },
+ {
+  "i": 3,
+  "id": "natz_1918",
+  "y": 1918,
+  "cat": "Naturalization",
+  "title": "Josiah’s petition to become a citizen",
+  "p": [
+   "josiah"
+  ],
+  "note": "He swears that he was born at Whitby on 12 February 1889 and landed at Boston on 23 April 1911.",
+  "cite": "Invented. Petition for naturalization no. 2207, Essex County, Massachusetts, 4 March 1918. Read on the page image.",
+  "url": "https://example.com/natz-1918",
+  "read": "image",
+  "scan": true,
+  "focus": [
+   0.42,
+   0.32,
+   1.25
+  ],
+  "original": "example/natz_1918.jpg"
+ },
+ {
+  "i": 4,
+  "id": "marriage_1919",
+  "y": 1919,
+  "cat": "Marriage",
+  "title": "Josiah Harlow and Edith Varley",
+  "p": [
+   "josiah",
+   "edith"
+  ],
+  "note": "The index gives the names, the town and the day. The certificate itself should name all four parents.",
+  "cite": "Invented. Massachusetts marriage index, 1919, volume 88, page 131. The index only.",
+  "url": "https://example.com/marriage-1919",
+  "read": "index"
+ },
+ {
+  "i": 5,
+  "id": "census_1930",
+  "y": 1930,
+  "cat": "Census",
+  "title": "The Harlows in Gloucester",
+  "p": [
+   "josiah",
+   "edith",
+   "walter"
+  ],
+  "note": "Josiah, 41, boatbuilder, own shop. Edith, 37, born in England. Walter, 8.",
+  "cite": "Invented. 1930 census, Gloucester, Massachusetts, district 5-128, sheet 7A, lines 22 to 24. Read on the page image.",
+  "url": "https://example.com/census-1930",
+  "read": "image",
+  "scan": true,
+  "focus": [
+   0.28,
+   0.52,
+   1.9
+  ],
+  "original": "example/census_1930.jpg"
+ },
+ {
+  "i": 6,
+  "id": "shed_1934",
+  "y": 1934,
+  "cat": "Family photograph",
+  "title": "The hull in the yard",
+  "p": [
+   "josiah",
+   "walter"
+  ],
+  "note": "Written on the back in Grace’s hand: “J. and W., the last one, 1934”.",
+  "cite": "Invented. A drawing that stands in for a family photograph. Lent by Daniel.",
+  "read": "image",
+  "scan": true,
+  "focus": [
+   0.5,
+   0.5,
+   1.1
+  ],
+  "original": "example/shed_1934.jpg"
+ },
+ {
+  "i": 7,
+  "id": "harlow_stone",
+  "y": 1951,
+  "cat": "Cemetery",
+  "title": "The Harlow stone",
+  "p": [
+   "josiah",
+   "edith",
+   "walter",
+   "grace"
+  ],
+  "note": "Four names on one stone, with days for three of the deaths and a year for Edith.",
+  "cite": "Invented. Gravestone, Gloucester, Massachusetts. Read from a photograph on a cemetery website.",
+  "url": "https://example.com/harlow-stone",
+  "read": "web"
+ },
+ {
+  "i": 8,
+  "id": "okada_1907",
+  "y": 1907,
+  "cat": "Passenger list",
+  "title": "Shigeru’s arrival at San Francisco",
+  "p": [
+   "shigeru"
+  ],
+  "note": "Okada Shigeru, 18, fisherman, of Mio village in Wakayama. He paid his own passage.",
+  "cite": "Invented. Passenger list, Yokohama to San Francisco, arriving 9 March 1907, sheet 3, line 18. Read on the page image.",
+  "url": "https://example.com/okada-1907",
+  "read": "image",
+  "scan": true,
+  "focus": [
+   0.28,
+   0.56,
+   1.9
+  ],
+  "compare": [
+   "register_okada"
+  ],
+  "original": "example/okada_1907.jpg"
+ },
+ {
+  "i": 9,
+  "id": "register_okada",
+  "y": 1888,
+  "cat": "Family register",
+  "title": "The Okada register of Mio",
+  "p": [
+   "shigeru"
+  ],
+  "note": "A village register, or koseki, that gives his day of birth. Descendants can ask the town hall for more pages.",
+  "cite": "Invented. Koseki of the Okada household, Mio, Wakayama. A certified copy, read with a translator.",
+  "url": "https://example.com/register-okada",
+  "read": "image"
+ },
+ {
+  "i": 10,
+  "id": "census_1940",
+  "y": 1940,
+  "cat": "Census",
+  "title": "The Okadas on Wharf Road",
+  "p": [
+   "shigeru",
+   "hana",
+   "kenji"
+  ],
+  "note": "Shigeru, 51, boat owner. Hana, 42. Kenji, 20, mechanic, the only citizen of the three.",
+  "cite": "Invented. 1940 census, Monterey, California, district 27-31, sheet 11B, lines 60 to 62. Read on the page image.",
+  "url": "https://example.com/census-1940",
+  "read": "image",
+  "scan": true,
+  "focus": [
+   0.28,
+   0.5,
+   1.9
+  ],
+  "original": "example/census_1940.jpg"
+ },
+ {
+  "i": 11,
+  "id": "poston_1942",
+  "y": 1942,
+  "cat": "Camp roster",
+  "title": "Family 14207",
+  "p": [
+   "shigeru",
+   "hana",
+   "kenji"
+  ],
+  "note": "Three people and one number: from Monterey to the Salinas Assembly Center, then Poston.",
+  "cite": "Invented. Roster of the Colorado River camp at Poston, Arizona, entry for family 14207. Read on the page image.",
+  "url": "https://example.com/poston-1942",
+  "read": "image",
+  "scan": true,
+  "focus": [
+   0.28,
+   0.5,
+   1.7
+  ],
+  "original": "example/poston_1942.jpg"
+ },
+ {
+  "i": 12,
+  "id": "okada_obituary",
+  "y": 1962,
+  "cat": "Newspaper",
+  "title": "A diver’s obituary",
+  "p": [
+   "shigeru",
+   "kenji"
+  ],
+  "note": "He came at 18 and dived in a copper helmet until the war.",
+  "cite": "Invented. Newspaper of 19 February 1962, page 14. Still in copyright, so it is linked and told in our own words.",
+  "url": "https://example.com/okada-obituary",
+  "read": "image"
+ },
+ {
+  "i": 13,
+  "id": "okada_stone",
+  "y": 1962,
+  "cat": "Cemetery",
+  "title": "The Okada stone",
+  "p": [
+   "shigeru",
+   "hana",
+   "kenji",
+   "rose"
+  ],
+  "note": "The stone has the names in Japanese and in English.",
+  "cite": "Invented. Gravestone, Monterey, California. Read from a photograph on a cemetery website.",
+  "url": "https://example.com/okada-stone",
+  "read": "web"
+ },
+ {
+  "i": 14,
+  "id": "baptism_1890",
+  "y": 1890,
+  "cat": "Church book",
+  "title": "Émile’s baptism",
+  "p": [
+   "emile"
+  ],
+  "note": "Born 16 August and baptized on the 17th. The fold hides both parents’ last names.",
+  "cite": "Invented. Baptisms of Saint-Hyacinthe, Québec, 1890, folio 63. Read on the page image.",
+  "url": "https://example.com/baptism-1890",
+  "read": "image",
+  "scan": true,
+  "focus": [
+   0.42,
+   0.27,
+   1.25
+  ],
+  "transcription": "Le dix sept août mil huit cent quatre vingt dix, nous prêtre soussigné avons baptisé Émile, né hier, fils légitime de [the fold]",
+  "transcriptionExcerpt": true,
+  "original": "example/baptism_1890.jpg"
+ },
+ {
+  "i": 15,
+  "id": "mill_1922",
+  "y": 1922,
+  "cat": "City directory",
+  "title": "A loomfixer in Lowell",
+  "p": [
+   "emile",
+   "rose"
+  ],
+  "note": "“Tecier Emil, loomfixer, h 40 Cabot”. A spelling that a search for Tessier misses.",
+  "cite": "Invented. Lowell city directory, 1922, page 811. Read on the linked page.",
+  "url": "https://example.com/mill-1922",
+  "read": "image"
+ },
+ {
+  "i": 16,
+  "id": "burial_1944",
+  "y": 1944,
+  "cat": "Death",
+  "title": "Émile’s burial",
+  "p": [
+   "emile"
+  ],
+  "note": "Buried from the French parish on 12 January, at 53, late of 40 Cabot Street.",
+  "cite": "Invented. Burial index of Lowell, Massachusetts, 1944. The index only.",
+  "url": "https://example.com/burial-1944",
+  "read": "index"
+ },
+ {
+  "i": 17,
+  "id": "varley_burial",
+  "y": 1899,
+  "cat": "Church book",
+  "title": "The other Edith Varley",
+  "p": [
+   "edith"
+  ],
+  "note": "An Edith Varley was buried at Whitby in 1899 at five. She is not ours, and the page is kept so that nobody joins them again.",
+  "cite": "Invented. Burials of St Mary, Whitby, 1899, page 77. Read on the linked page.",
+  "url": "https://example.com/varley-burial",
+  "read": "image"
+ },
+ {
+  "i": 18,
+  "id": "told_daniel",
+  "y": 2026,
+  "cat": "Family account",
+  "title": "What Daniel remembers",
+  "p": [
+   "grace",
+   "walter",
+   "josiah"
+  ],
+  "note": "Daniel’s mother kept the books after 1951, and the half-model over the door is from the last boat.",
+  "cite": "Told by Daniel, December 2026.",
+  "read": "told"
+ },
+ {
+  "i": 19,
+  "id": "tree_harlow",
+  "y": 2020,
+  "cat": "Online tree",
+  "title": "A Harlow family tree",
+  "p": [
+   "amos"
+  ],
+  "note": "It gives Amos a death in 1919 and no source. It is a reason to look, not an answer.",
+  "cite": "Invented. A public online family tree.",
+  "url": "https://example.com/tree-harlow",
+  "read": "tree"
+ }
+]

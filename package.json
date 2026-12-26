@@ -1,0 +1,20 @@
+{
+  "name": "family-atlas",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "begin": "node tools/begin.cjs",
+    "dev": "node tools/serve.cjs",
+    "images": "node tools/images.mjs",
+    "build": "node tools/build.cjs",
+    "test": "node --test \"test/*.test.cjs\""
+  },
+  "devDependencies": {
+    "puppeteer-core": "^26.3.0",
+    "sharp": "^0.35.6"
+  }
+}
