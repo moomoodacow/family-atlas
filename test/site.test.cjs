@@ -4,7 +4,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const puppeteer = require('puppeteer-core');
 const { server, show } = require('../tools/serve.cjs');
-const { assemble, load } = require('../tools/assemble.cjs');
+const { assemble, load, json } = require('../tools/assemble.cjs');
 const { blank } = require('../tools/blank.cjs');
 const { people, sources, atlas } = load();
 // A mistake in the data stops here, with its reason, instead of failing every test below.
@@ -70,7 +70,7 @@ test('the atlas keeps nothing on the device and refuses a script that is not its
   const page = await open('');
   const kept = await page.evaluate(async () => [localStorage.length, sessionStorage.length, document.cookie, (await indexedDB.databases()).length]);
   assert.deepEqual(kept, [0, 0, '', 0]);
-  assert.match((await fetch(site)).headers.get('x-robots-tag'), /noindex/);
+  assert.equal((await fetch(site)).headers.get('x-robots-tag'), json('vercel.json').headers[0].headers.find((h) => h.key === 'X-Robots-Tag')?.value ?? null);
   assert.equal((await fetch(site + 'family/people.json')).status, 404);
   await page.evaluate(() => { const s = document.createElement('script'); s.textContent = 'window.intruder = true'; document.body.append(s); });
   assert.equal(await page.evaluate(() => window.intruder), undefined);

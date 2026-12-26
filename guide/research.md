@@ -1,5 +1,7 @@
 # How to research
 
+Methods that found people, and mistakes that cost weeks. Use your own judgment and the person's: a family with one box of letters needs a different plan from one with ten generations in the same parish.
+
 ## The loop
 
 1. **Ask one question.** "Who were the parents of Anna, who married in Lowell in 1893?" Not "find Anna".
@@ -95,7 +97,7 @@ A birthplace that changes from census to census stays with each census. Do not p
 
 It can settle an unknown father, and it can tell someone living a thing they never asked to know. Agree with the person first what they want to learn.
 - Each adult decides about their own test, in their own account. Nobody tests in secret.
-- Raw files, match names and match lists never go into the repository or on the site. Say "a DNA comparison supports this" and grade it probable.
+- Keep raw files and match lists on the person's own computer. The matches are living people who did not ask to be in anyone's atlas. Say "a DNA comparison supports this" and grade it probable.
 - A percentage of a country does not name an ancestor. A shared last name in a match list is a lead.
 - An amount of shared DNA fits several relationships. Look them up in the [Shared cM tool](https://dnapainter.com/tools/sharedcmv4), then prove one of them on paper.
 - Compare with someone who descends through only that branch. Distant cousins may share nothing at all, so one empty result rules nothing out.

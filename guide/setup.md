@@ -16,7 +16,7 @@ The computer also needs [Node](https://nodejs.org) 22 or newer and Git. Install 
 
 ## What to sign in to
 
-Give the person this list in this order. Stop where they want to stop.
+A suggested order. The first one is free and does the most. Everything after it is optional, and plenty of families get far without Ancestry.
 
 | | Site | Cost | Why |
 |---|---|---|---|
@@ -35,7 +35,7 @@ Local libraries often give free access to Ancestry Library Edition, Fold3 or new
 
 ## The 14-day plan
 
-A trial is two weeks, so do the free work first and start it when there is a list of things to look up.
+One way to use it. Some families need no trial at all. A trial is two weeks, so do the free work first and start it when there is a list of things to look up.
 
 **Before the trial.** Interview, call the oldest relative, photograph what is in the house, and do a first pass on FamilySearch and Find a Grave. Write the open questions into `research/queue.md`.
 

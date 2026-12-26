@@ -35,11 +35,13 @@ test('the small example and an empty atlas pass', () => {
   check(small());
   assemble(blank('Ada', 'Test'));
 });
-test('every page tells search engines to stay out, and no robots.txt hides that from them', () => {
+// A family that wants to be found takes out both. See guide/publish.md.
+test('the page and the host tell search engines the same thing, and no robots.txt hides it', () => {
   const [{ source, headers }] = json('vercel.json').headers;
   assert.equal(source, '/(.*)');
-  assert.match(headers.find((h) => h.key === 'X-Robots-Tag').value, /noindex/);
-  assert(!assemble().files.has('robots.txt'));
+  const { files } = assemble(), hidden = headers.some((h) => h.key === 'X-Robots-Tag' && /noindex/.test(h.value));
+  assert.equal(/<meta name="robots" content="noindex/.test(files.get('index.html')), hidden);
+  assert(!files.has('robots.txt'));
 });
 const broken = {
   'a fact without a source': (d) => (d.people[1].facts[0].src = []),

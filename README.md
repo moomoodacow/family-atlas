@@ -6,6 +6,8 @@ Point your AI at this and it will help you find your family, prove who they were
 
 It holds two things: a guide that teaches an AI how to research a family without fooling itself, and a finished site for it to fill in. The family in the pictures is invented.
 
+**It is a head start, not a rulebook.** Keep the design, change it, or have your AI build something completely different on top of the research. A book, a map, a wall chart: it is your family, so your way wins.
+
 ## Start
 
 **1. Get an AI that can use your browser and your files.** Either one works, on a paid plan:
@@ -16,9 +18,10 @@ It holds two things: a guide that teaches an AI how to research a family without
 **2. Open a new empty folder in it and paste this:**
 
 ```text
-Help me build my family's atlas. Read https://github.com/moomoodacow/family-atlas
-and follow its AGENTS.md from the top. Make me my own private copy, check that you
-can use my Chrome browser, tell me what to sign in to, then interview me.
+Help me build my family's atlas. Use https://github.com/moomoodacow/family-atlas
+as a starting point and read its AGENTS.md first. It is a template, so where I want
+something different, go my way. Make me my own private copy, check that you can use
+my Chrome browser, tell me what to sign in to, then interview me.
 ```
 
 **3. Answer its questions.** Have the names, dates and towns of your grandparents ready if you know them. A photo of the back of an old picture is worth more than you would think.
@@ -27,7 +30,7 @@ You do the sign-ins, the payments and the "are you human" checks. The AI does th
 
 ## What it costs
 
-Nothing, if you start with FamilySearch, which is free. The fastest start is Ancestry's 14-day free trial of All Access, because it also opens Newspapers.com and Fold3. It renews by itself at $61.99 a month, so cancel by day 11. [How to use the two weeks well](guide/setup.md#the-14-day-plan).
+Nothing, if you start with FamilySearch, which is free. If you want to go faster, Ancestry has a 14-day free trial of All Access, which also opens Newspapers.com and Fold3. It renews by itself at $61.99 a month, so cancel by day 11. [How to use the two weeks well](guide/setup.md#the-14-day-plan).
 
 ## What you end up with
 
@@ -35,9 +38,11 @@ Nothing, if you start with FamilySearch, which is free. The fastest start is Anc
 - A page for each life: dated moments, a map, and the record behind every sentence.
 - A map of everywhere they lived, a timeline, and a library of documents you can zoom into.
 - The questions nobody has answered yet, each told as a trail of clues. Relatives love to solve these.
-- Colors and a mark that come from your own family's story. Or a design of your own, if you would rather.
+- Colors and a mark that come from your own family's story.
 
-Your copy is private. The site can stay on your computer or go online at an address only you hand out.
+That is the version in the box. If you picture something else, say so at the start, and your AI can use the research and the records and build that instead.
+
+Your copy starts private. From there it is up to you: keep it on your computer, share a link with the family, or open it to the world.
 
 ## Only have a normal chat window?
 

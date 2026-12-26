@@ -1,5 +1,7 @@
 # The data files
 
+This is the format that the site and the checks understand today. To add to it, see [changing parts of it](stories-and-design.md#change-parts-of-it).
+
 Four files in `family/` hold everything. `npm test` checks them and lists everything that is wrong, in plain words. Read the example family before you clear it. It stays in the public repository.
 
 IDs are yours to choose: lowercase letters, digits and `_`. Do not change one later, because links use them.
@@ -40,17 +42,17 @@ IDs are yours to choose: lowercase letters, digits and `_`. Do not change one la
 
 **A fact** has `y` (year, for the order), `t` (text), `c` (grade) and `src` (one or more sources). `date` is the wording shown. Use `"about": true` when there is only an approximate year. When there is none, use `"undated": true` and a `y` that only puts it in the right place in the order. Readers never see that year. Mark one fact `birth` and one `death`. `place` is a key from `atlas.json`.
 
-**Relatives.** The tree is direct ancestors only. Someone beside the line can still matter, and goes at the foot of the life they belong to, without a page of their own:
+**Relatives.** The tree draws direct ancestors. Someone who only needs a line or two goes at the foot of the life they belong to:
 ```json
 "relatives": [{ "as": "Sister", "name": "Ann Harlow", "life": "born about 1885", "c": "P", "src": ["harlow_1901"], "t": "At 16 she kept the house." }]
 ```
-`life` must show a death, or a birth more than 100 years ago. `t` is optional.
+`life` shows a death, or a birth more than 100 years ago. `t` is optional.
 
-**A living person** is only this, and the check refuses more:
+**A living person** starts as only this, and the check holds you to it until you change it:
 ```json
 { "id": "daniel", "name": "Daniel", "living": true, "parents": ["walter", "grace"] }
 ```
-The site only ever shows and ships the first name.
+The site then shows and ships only the first name.
 
 One name is enough for someone who only had one, or whose other names were never written down.
 
