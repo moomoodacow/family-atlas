@@ -2,8 +2,10 @@
 // The rules that keep the atlas honest. They run on an example of their own, so they hold for any family.
 const test = require('node:test');
 const assert = require('node:assert/strict');
+const fs = require('node:fs');
 const { assemble, check, problems, load, json } = require('../tools/assemble.cjs');
 const { blank } = require('../tools/blank.cjs');
+const { gaps } = require('../tools/gaps.cjs');
 
 const small = () => ({
   brand: json('family/brand.json'),
@@ -43,6 +45,12 @@ test('the page and the host tell search engines the same thing, and no robots.tx
   assert.equal(/<meta name="robots" content="noindex/.test(files.get('index.html')), hidden);
   assert(!files.has('robots.txt'));
 });
+/** Gives Ben a parent of his own, born and dead in these years. */
+const withParent = (d, who, born, died, about) => {
+  const end = (y, k) => ({ y, ...(about ? { about } : { date: String(y) }), [k]: true, c: 'P', src: ['cert'], t: 'Read.' });
+  d.people[1].parents = who === 'father' ? ['old', null] : [null, 'old'];
+  d.people.push({ id: 'old', name: 'Eve Alder', life: born + '–' + died, conf: 'P', parents: [], lead: 'Kept bees.', facts: [end(born, 'birth'), end(died, 'death')] });
+};
 const broken = {
   'a fact without a source': (d) => (d.people[1].facts[0].src = []),
   'a source that does not exist': (d) => d.people[1].facts[0].src.push('nothing'),
@@ -83,7 +91,12 @@ const broken = {
   'a spot on a page that does not exist': (d) => (d.sources[0].spots = [['His name', 0.5, 0.5, 2, 3]]),
   'a Social Security number': (d) => (d.sources[0].note = 'Number 123-45-6789.'),
   'a Social Security number with spaces': (d) => (d.sources[0].cite = 'Card 123 45 6789.'),
+  'a birth date beside the name of a living person': (d) => (d.sources[1].cite = 'Told by Ada Alder, born 1 May 1960.'),
+  'the age of a living person in a story': (d) => (d.atlas.stories[0].parts[0].t += ' [Ada](me) was aged 12.'),
   'two sides of the tree in one color': (d) => (d.brand = { ...d.brand, second: d.brand.first }),
+  'a page that is shown without its words': (d) => Object.assign(d.sources[0], { scan: true, original: 'cert.jpg' }),
+  'a child born after the mother died': (d) => withParent(d, 'mother', 1870, 1899),
+  'a child born more than a year after the father died': (d) => withParent(d, 'father', 1870, 1898),
   'colors that cannot be read': (d) => (d.brand = { ...d.brand, ink: '#c0b8a0' }),
 };
 for (const [name, change] of Object.entries(broken))
@@ -99,6 +112,45 @@ test('takes a relative who has died, a spot on the page and a picture beside a r
   data.sources[0].spots = [['His name', 0.5, 0.5, 2]];
   data.atlas.stories[0].parts[0].src.push('street');
   assert.deepEqual(problems(data), []);
+});
+test('takes a father who died the year before the birth, and a photograph without words', () => {
+  const data = small();
+  withParent(data, 'father', 1870, 1899);
+  Object.assign(data.sources[0], { scan: true, original: 'ben.jpg', cat: 'Family photograph' });
+  assert.deepEqual(problems(data), []);
+});
+test('the list of gaps asks about ages that are rarely true', () => {
+  const second = (...how) => {
+    const data = small();
+    if (how.length) withParent(data, ...how);
+    check(data);
+    return /WORTH A SECOND LOOK.*\n((?: {2}.+\n?)*)/.exec(gaps(data))?.[1].trim().split(/\n */).map((s) => s.replace(/^.*\[old\]: /, '')) || [];
+  };
+  assert.deepEqual(second(), []);
+  assert.deepEqual(second('mother', 1851, 1920), []);
+  assert.deepEqual(second('mother', 1848, 1920), ['about 52 when Ben Alder was born. Is this the mother, or someone of the same name?']);
+  assert.deepEqual(second('father', 1826, 1920), []);
+  assert.deepEqual(second('father', 1824, 1920), ['about 76 when Ben Alder was born. Is this the father, or someone of the same name?']);
+  assert.deepEqual(second('mother', 1870, 1976), ['lived 106 years. Do the birth and the death belong to one person?']);
+  assert.deepEqual(second('mother', 1870, 1899, true), ['died before Ben Alder was born, if both years are right. Is this the mother?']);
+});
+test('takes words about an ancestor that a living person remembers, or whose first name a living person has', () => {
+  const data = small();
+  data.sources[1].note = 'Ada thinks that Ben was born in York.';
+  data.people[0].name = 'Ben';
+  data.sources[0].note = 'Ben Alder, born in York.';
+  assert.deepEqual(problems(data), []);
+});
+test('the list of gaps names a birth that was only told at home', () => {
+  const data = small();
+  data.people[3].facts[0].birth = true;
+  data.people[3].facts[0].about = true;
+  check(data);
+  assert.match(gaps(data), /ONLY FROM HOME OR A TREE.*\n {2}2 {2}Dov Birch .*: birth, told/);
+});
+test('reads a file that starts with the hidden mark of some Windows tools', (t) => {
+  t.mock.method(fs, 'readFileSync', () => '\uFEFF{"a": 1}');
+  assert.deepEqual(json('any.json'), { a: 1 });
 });
 test('lists every problem at once, and says where', () => {
   const data = small();

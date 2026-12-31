@@ -1,6 +1,14 @@
 // A record, large, with what it says and what it is used for.
 let reading = null, readingOrder = [], ticket = 0, stopScan = () => {};
+/** The address of the page that a record was opened over, or null. */
+let over = null;
 function openRecord(k, order = [k]) {
+  // A record opened over a page is one step in the history, so Back closes it and the page stays as it was.
+  if (!$("view").open && !pathNow().startsWith("record-")) {
+    history.replaceState(scrollers(), "");
+    history.pushState(scrollers(), "");
+    over = pathNow();
+  }
   readingOrder = order.includes(k) ? order : [k, ...order];
   readRecord(k);
 }
@@ -8,10 +16,13 @@ const turnRecord = (dir) => {
   const k = readingOrder[readingOrder.indexOf(reading) + dir];
   if (k) readRecord(k);
 };
+const linesOf = (words) => words.trim().split(/\s*\n\s*/).map((t) => el("p", "", t));
 function readRecord(k) {
   const d = docs[k], view = $("view"), at = readingOrder.indexOf(k);
   ticket++;
   reading = k;
+  // A record opened from its own link keeps the address in step with the page on the screen.
+  if (pathNow().startsWith("record-")) history.replaceState(history.state, "", "#record-" + k);
   stopScan();
   if ($("modal").open) $("modal").close();
   const prev = button("Previous document", () => turnRecord(-1), "round", icon("prev")), next = button("Next document", () => turnRecord(1), "round", icon("next"));
@@ -37,8 +48,8 @@ function readRecord(k) {
     d.spots?.length > 0 && el("section", "", kicker("Find it on the page"), el("div", "spots", d.spots.map(([label, x, y, zoom, page = 1]) =>
       button(label, () => { view.querySelector(".reader-body").scrollTop = 0; showPage(page, [x, y, zoom]); })))),
     d.transcription && el("section", "", kicker(d.transcriptionExcerpt ? "From the page" : "The words on the page"),
-      el("blockquote", "", d.transcription.split(/\n+/).map((t) => el("p", "", t)))),
-    d.translation && el("section", "", kicker("In English"), el("blockquote", "", d.translation.split(/\n+/).map((t) => el("p", "", t)))),
+      el("blockquote", "", linesOf(d.transcription))),
+    d.translation && el("section", "", kicker("In English"), el("blockquote", "", linesOf(d.translation))),
     uses.length + asked.length + around.length > 0 && el("section", "", kicker("Where the atlas uses it"), uses.map((r) =>
       button("Open " + r.date + " in " + people[r.id].name + "’s life", () => (view.close(), go("person-" + r.id + "-" + r.slug)), "use",
         el("time", "", r.undated ? "?" : String(r.y)), el("span", "", el("strong", "", people[r.id].name), el("small", "", position(r.id))), icon("next"))),
@@ -52,13 +63,13 @@ function readRecord(k) {
   view.setAttribute("aria-label", d.title);
   view.classList.toggle("no-page", !d.scan);
   const stage = d.scan && el("div", "stage", el("p", "", "Opening the page…")), tools = d.scan && el("div", "stage-tools"), leaves = d.pages > 1 && el("div", "stage-tools stage-pages");
-  view.replaceChildren(head, el("div", "reader-body", d.scan && el("div", "photo", stage, leaves, tools), notes));
+  view.replaceChildren(head, el("div", "reader-body", d.scan && el("div", "photo", leaves, stage, tools), notes));
   if (!view.open) view.showModal();
   close.focus({ preventScroll: true });
   let shown = 0, fly;
-  if (d.scan) showPage(1, narrow.matches && d.focus);
+  if (d.scan) showPage(1);
 
-  /** One page of the record, and the spot on it to look at. */
+  /** One page of the record, whole. A spot is given only when the reader asks to go to it. */
   async function showPage(n, spot) {
     if (n === shown) return spot && fly(spot);
     const request = ++ticket;
@@ -69,17 +80,18 @@ function readRecord(k) {
       await img.decode();
       if (request !== ticket || !view.open) return;
       stage.replaceChildren(img);
-      shown = n;
-      fly = bindScan(img, stage, tools, n === 1 && d.focus);
-      const save = el("a", "", "Save");
-      Object.assign(save, { download: "record-" + d.i + (n > 1 ? "-" + n : "") + ".jpg", href: img.src });
-      tools.append(save);
       if (leaves) {
         const earlier = button("Previous page", () => showPage(n - 1), "", icon("prev")), later = button("Next page", () => showPage(n + 1), "", icon("next"));
         earlier.disabled = n === 1;
         later.disabled = n === d.pages;
         leaves.replaceChildren(earlier, el("span", "", "Page " + n + " of " + d.pages), later);
       }
+      // The bars take their room first, and the page is fitted to what is left.
+      shown = n;
+      fly = bindScan(img, stage, tools, n === 1 && d.focus);
+      const save = el("a", "", "Save");
+      Object.assign(save, { download: "record-" + d.i + (n > 1 ? "-" + n : "") + ".jpg", href: img.src });
+      tools.append(save);
       if (spot) fly(spot);
     } catch {
       if (request !== ticket || !view.open) return;

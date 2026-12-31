@@ -1,19 +1,27 @@
 # What the family says
 
-Who the tree starts from, who is living, what each relative remembers and who said it, what is in the house, and every decision the person makes about this atlas.
+Who the tree starts from, who is living, and every decision the person makes about this atlas. Later sessions start here.
 
-## What they want this to be
+## Ancestry trial
 
-What they picture at the end, who it is for, and where they want to go their own way.
+Not started. When it is: day 1, day 11 (decide about cancelling), and whether the reminder is set.
 
-## Who may see it
+## Sign-ins
 
-How private or public, and which living people agreed to be shown, and how.
-
-## Decisions
+What each site really opens, with the date, and how the person wants to work there: you while they watch, or they save and you read.
 
 ## Told at home
 
-## Things to photograph or scan
+In their words, with who said it and how that person knew.
+
+## In the house
+
+What there is to photograph or scan, and who has it.
 
 ## Who to call
+
+## Who may see it
+
+Which living people agreed to be shown, and how. What somebody should hear first.
+
+## Decisions

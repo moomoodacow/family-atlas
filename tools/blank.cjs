@@ -8,8 +8,8 @@ const blank = (name, title) => ({
     about: [
       { title: 'Who is here', text: 'The people that ' + name + ' descends from, and nobody else. A living person is a name on the tree and nothing more.' },
       { title: 'How sure we are', text: 'Proven rests on a record that was read. Probable means that the records fit and one step is missing. A family account was told at home. Unknown is a claim that nobody has backed up.' },
-      { title: 'What a dashed line means', text: 'It joins two dated records on the map. It does not claim a route.' },
-      { title: 'Who can see it', text: 'Anyone with the address. Search engines are told not to list it.' },
+      { title: 'What the lines on the map mean', text: 'A solid line runs from the first place we know for a parent to the first place we know for their child, in the color of that side of the tree. It is paler when we are not sure of that parent. A dashed line joins two dated records in one life. Neither one claims a route.' },
+      { title: 'Who can see it', text: 'Only you, until you choose to share it.' },
     ],
   },
   brand: { why: '', paper: '#f3f1ec', ink: '#26303a', accent: '#8a3f3a', first: '#a9bccb', second: '#d6bfa0', land: '#e6dfd0', sea: '#bccdd3' },

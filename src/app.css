@@ -61,8 +61,9 @@ select { font: 550 14px var(--sans); color: inherit; background: var(--card); bo
 .unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
 .wall { --root: .4fr; --parents: .98fr; --grandparents: .98fr; display: grid; gap: 1px 4px; height: 100% }
 .cell, .gap { container-type: size; position: relative; min-width: 0; border-radius: 5px; display: grid; align-content: center; padding: 0 9px }
-.cell { --tone: var(--first); background: color-mix(in srgb, var(--tone) var(--shade), var(--card)); color: var(--ink); line-height: 1.08; transition: background .2s, opacity .2s; overflow: hidden }
-.cell.tone1 { --tone: var(--second) }
+.tone0 { --tone: var(--first) }
+.tone1 { --tone: var(--second) }
+.cell { background: color-mix(in srgb, var(--tone) var(--shade), var(--card)); color: var(--ink); line-height: 1.08; transition: background .2s, opacity .2s; overflow: hidden }
 .cell.root { padding: 0; justify-content: center; background: var(--card); box-shadow: inset 0 0 0 1.5px var(--line) }
 .brick-text { display: contents }
 .brick-name { display: flex; flex-wrap: wrap; align-items: center; gap: 0 .26em; font: 500 clamp(9.6px, min(15cqh, 160cqw / var(--word)), 30px)/1.04 var(--ser); letter-spacing: -.012em }
@@ -124,6 +125,8 @@ select { font: 550 14px var(--sans); color: inherit; background: var(--card); bo
   @container (max-height: 12.5px) and (min-width: 120px) { .cell.end .brick-name { font-size: 10.4px } }
   @container (max-height: 25px) and (min-width: 120px) and (max-width: 170px) { .cell.end .brick-life { display: none } }
   .cell.root .brick-name { font-size: 14.5px }
+  .cell.root.end { justify-content: center }
+  .cell.root.end .brick-name { font-size: 30px }
 }
 /* The lowest bricks have room for a name and a star. The years are on the person’s page. */
 @container (max-height: 19px) {
@@ -222,6 +225,8 @@ input[type="range"]::-moz-range-thumb { width: 12px; height: 12px; border-radius
 .trail { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none }
 .trail path { fill: none; stroke: var(--accent); stroke-width: 2.4; stroke-dasharray: 2 7; stroke-linecap: round }
 .trail .under { stroke: var(--card); stroke-width: 6; stroke-dasharray: none; opacity: .75 }
+.trail .kin-line { stroke: var(--tone, var(--accent)); stroke-width: 3; stroke-dasharray: none }
+.trail .under.kin-line { stroke: var(--ink); stroke-width: 5.4 }
 .trail .past { opacity: .45 }
 .pins { position: absolute; inset: 0; pointer-events: none }
 .dot { position: absolute; width: 16px; height: 16px; margin: -8px; border-radius: 50%; background: var(--accent); border: 3px solid var(--card); box-shadow: 0 1px 5px color-mix(in srgb, var(--ink) 40%, transparent) }
@@ -342,14 +347,19 @@ summary .icon { width: 24px; height: 24px; flex: none; transition: transform .25
 .world-tools { position: absolute; right: 26px; top: 26px; display: flex; gap: 10px }
 .world-tools select { border: 0; border-radius: 14px; box-shadow: var(--lift) }
 .pin { position: absolute; pointer-events: auto; display: flex; align-items: center; gap: 7px; transform: translate(-17px, -50%); height: 44px }
-.pin i { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font: 650 14px var(--sans); background: var(--ink); color: var(--paper); box-shadow: 0 0 0 3px var(--card), 0 3px 12px color-mix(in srgb, var(--ink) 35%, transparent); transition: transform .15s }
+.pin i { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font: 650 14px var(--sans); background: var(--tone, var(--ink)); color: var(--paper); box-shadow: 0 0 0 3px var(--card), 0 3px 12px color-mix(in srgb, var(--ink) 35%, transparent); transition: transform .15s }
 .pin b { font: 600 16px/1.05 var(--ser); padding: 4px 9px; border-radius: 9px; background: var(--label); white-space: nowrap }
 .pin small { display: block; font: 500 12px var(--sans); margin-top: 2px }
 .pin:is(:hover, :focus-visible) { z-index: 3 }
-.pin:is(:hover, .now) i { background: var(--accent); transform: scale(1.12) }
+.pin:is(.tone0, .tone1) i { color: var(--ink) }
+.pin:is(:hover, .now) i { color: #fff; background: var(--accent); transform: scale(1.12) }
 .pin.now { z-index: 2 }
-.pin.flip { flex-direction: row-reverse; transform: translate(calc(-100% + 17px), -50%) }
+.pin:is(.below, .above) b { position: absolute; left: var(--shift); top: 52px }
+.pin.above b { top: auto; bottom: 44px }
+.pin.left { flex-direction: row-reverse; transform: translate(calc(-100% + 17px), -50%) }
 .pin.quietly:not(:hover, :focus-visible) b { display: none }
+.sides { position: absolute; left: 26px; bottom: 26px; display: flex; gap: 16px; padding: 9px 15px; border-radius: 14px; background: var(--glass); box-shadow: var(--lift); font-size: 13px; font-weight: 550; pointer-events: none }
+.sides span:before { content: ""; display: inline-block; width: 12px; height: 12px; margin-right: 7px; border-radius: 50%; background: var(--tone); vertical-align: -1px }
 .place-sheet { position: absolute; right: 26px; top: 84px; bottom: 26px; width: 372px; overflow: auto; padding: 24px; border-radius: 22px; background: var(--card); box-shadow: var(--lift); animation: arrive .3s }
 .place-sheet > .round { float: right }
 .place-sheet h2 { font-size: 32px; margin: 5px 0 16px }
@@ -391,14 +401,14 @@ dialog[open] { animation: arrive .28s }
 .turn { display: flex; align-items: center; gap: 10px; font-size: 14px; font-variant-numeric: tabular-nums; white-space: nowrap }
 .reader-body { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 372px }
 .no-page .reader-body { display: block; overflow: auto }
-.photo { position: relative; background: color-mix(in srgb, var(--ink) 80%, #000); min-height: 0 }
-.stage-tools { position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%); display: flex; border-radius: 14px; background: var(--card); box-shadow: var(--lift); overflow: hidden }
+.photo { display: flex; flex-direction: column; background: color-mix(in srgb, var(--ink) 80%, #000); min-height: 0 }
+.stage-tools { align-self: center; flex: none; margin-bottom: 16px; display: flex; border-radius: 14px; background: var(--card); box-shadow: var(--lift); overflow: hidden }
 .stage-tools:empty { display: none }
-.stage-pages { top: 14px; bottom: auto }
+.stage-pages { margin: 14px 0 0 }
 .stage-pages > span { pointer-events: none; font-variant-numeric: tabular-nums }
 .stage-tools > * { height: 44px; min-width: 44px; padding: 0 13px; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 550; color: inherit; text-decoration: none; white-space: nowrap }
 .stage-tools > *:hover:not(:disabled) { background: var(--ink); color: var(--paper) }
-.photo .stage { position: absolute; inset: 0; display: grid; place-items: center; overflow: hidden; touch-action: none; cursor: grab; color: var(--paper) }
+.photo .stage { position: relative; inset: auto; flex: 1; min-height: 0; display: grid; place-items: center; overflow: hidden; touch-action: none; cursor: grab; color: var(--paper) }
 .photo .stage img { will-change: transform }
 .photo .stage > :is(p, button) { padding: 24px; max-width: 34ch; text-align: center }
 .glide { transition: transform .5s }
@@ -490,6 +500,7 @@ blockquote { margin: 10px 0 0; padding-left: 16px; border-left: 3px solid var(--
   .answer { grid-template-columns: 1fr }
   .world-title { left: 14px; top: 70px; padding: 11px 16px 12px; border-radius: 16px }
   .world-title h1 { font-size: 23px }
+  .sides { left: 14px; top: 70px; bottom: auto }
   .world-tools { top: auto; bottom: 92px; right: 14px; left: 14px; justify-content: space-between }
   .place-sheet { inset: auto 10px 86px; width: auto; max-height: 56dvh; padding: 18px }
   .places-page:has(.place-sheet:not([hidden])) .world-tools { display: none }
@@ -511,7 +522,7 @@ blockquote { margin: 10px 0 0; padding-left: 16px; border-left: 3px solid var(--
   .reader-body { display: block; overflow: auto }
   .photo { height: 58dvh; position: sticky; top: 0 }
   .notes { position: relative; background: var(--card); padding: 22px 20px 50px; border-radius: 20px 20px 0 0; margin-top: -16px; overflow: visible }
-  .stage-tools:not(.stage-pages) { bottom: 28px }
+  .stage-tools:not(.stage-pages) { margin-bottom: 28px }
 }
 /* A question opened from a link stops below the bar at the top of a phone. */
 [id^="note-"] { scroll-margin-top: 84px }
@@ -519,4 +530,5 @@ blockquote { margin: 10px 0 0; padding-left: 16px; border-left: 3px solid var(--
 @keyframes example { 85% { opacity: 1 } to { opacity: 0; visibility: hidden } }
 .flag-chips .flag { margin-right: 7px }
 .empty { max-width: 46ch; margin: 14vh auto; font: 400 24px/1.4 var(--ser); text-align: center; color: var(--soft) }
-@media (max-width: 920px) { .example { bottom: 88px } }
+/* On a phone it stands in the one free spot of every page, beside the home button. */
+@media (max-width: 920px) { .example { left: 66px; top: max(12px, env(safe-area-inset-top)); bottom: auto; transform: none; width: 100px; padding: 5px 8px; border-radius: 12px; font-size: 11px; line-height: 1.1; white-space: normal } }

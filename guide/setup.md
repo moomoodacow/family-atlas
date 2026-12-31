@@ -1,61 +1,81 @@
 # Setup
 
-Prices and terms were read on 26 December 2026. They change, so check the page before you repeat one.
+Prices and terms were read on 30 December 2026. Check the page before you repeat one.
+
+## Node
+
+The site needs [Node](https://nodejs.org) 22 or newer. If it is missing, on Windows run `winget install OpenJS.NodeJS.LTS` and tell the person to press Yes when Windows asks. On a Mac, ask them to download the LTS installer from nodejs.org and open it.
+
+The app does not notice a new install until it restarts. Save the answers you have in `research/brief.md`, then ask them to quit the app, open the same folder and type: carry on.
+
+Only `images` and `test` need `npm install`, so show the tree first and install later. If Windows says that running scripts is disabled, use `npm.cmd` in place of `npm`, or run the tool itself: `node tools/gaps.cjs`. Do not change the policy.
 
 ## Browser control
 
-Most of the best records sit behind the person's own free or paid accounts, so the AI has to work in their real Chrome.
+**Claude.** Once: Settings, Connectors, Claude in Chrome, Configure, and turn it on. Then in each conversation: press **+** beside the message box, open Connectors, and turn it on there, because it starts off. ([Help page](https://support.claude.com/en/articles/12012173-getting-started-with-claude-in-chrome))
 
-**Claude.** In the desktop app: Settings, Connectors, Claude in Chrome, then turn it on for the conversation. In a terminal: `claude --chrome`, then `/chrome` to check. It needs a paid plan. It pauses at logins and bot checks so that the person can do them. ([Claude Code and Chrome](https://code.claude.com/docs/en/chrome))
+**ChatGPT.** Settings, Computer Use, pick Chrome, Install. Then write `@Chrome` in the chat. ([Chrome extension](https://learn.chatgpt.com/docs/chrome-extension))
 
-**ChatGPT.** In the desktop app: Settings, Computer Use, pick the browser, Install. Mention `@Chrome` in the chat. It asks before it uses a new site. ([Chrome extension](https://learn.chatgpt.com/docs/chrome-extension))
-
-Test it: open https://www.familysearch.org and describe the page. If it fails, check that Chrome is open, that the extension is signed in to the same account, and that it is allowed on this site. Then restart both.
-
-The computer also needs [Node](https://nodejs.org) 22 or newer and Git. Install them if they are missing. If the person has no GitHub account, it can wait.
+**Test it.** Ask the person to sign in to https://www.familysearch.org in their own Chrome. Then open it and say which name shows at the top. If you see no name, you are probably in the app's built-in browser, which does not have their sign-ins: use Claude in Chrome, not the Browser pane, and `@Chrome`, not `@Browser`. If it still fails, check that the extension is signed in to the same account, and restart both.
 
 ## What to sign in to
 
-A suggested order. The first one is free and does the most. Everything after it is optional, and plenty of families get far without Ancestry.
+One at a time, when you need it. [FamilySearch](https://www.familysearch.org) comes first: the account is free and it does the most. Ancestry waits for [the trial](#the-14-day-plan). Write in `research/brief.md` what each site really opens.
 
-| | Site | Cost | Why |
-|---|---|---|---|
-| 1 | [FamilySearch](https://www.familysearch.org) | Free account | The most important one. Its [full-text search](https://www.familysearch.org/en/search/full-text/) reads the handwriting in deeds, wills and court books that nobody has indexed. |
-| 2 | [Ancestry All Access](https://www.ancestry.com/offers/freetrial) | 14 days free, then $61.99 a month | The best census, passenger, citizenship and church indexes. All Access includes Newspapers.com Publisher Extra and Fold3, so one trial opens all three. |
-| 3 | [Newspapers.com](https://www.newspapers.com) | In All Access | Obituaries name maiden names, birthplaces and living children. Small-town pages tell what people were like. |
-| 4 | [Fold3](https://www.fold3.com) | In All Access | Military and pension files. A widow's pension can hold a whole marriage. |
-| 5 | [Find a Grave](https://www.findagrave.com) | Free | Stones, plots and who lies beside whom |
-| 6 | [Internet Archive](https://archive.org) | Free account to borrow | County histories, printed court and church books, searchable to the word |
-| Later | [MyHeritage](https://www.myheritage.com) | 14-day free trial | Strong for continental Europe and Scandinavia. Start it after Ancestry's ends. |
-| Later | [American Ancestors](https://www.americanancestors.org) | Free guest account, or $34.95 for 3 months | New England and New York before 1850. Only if a line leads there. |
+**Free ways in, before anyone pays.** Many public libraries give free access to Ancestry Library Edition, Fold3 or newspapers. A [FamilySearch center](https://www.familysearch.org/en/locations/about) has paid sites on its computers, and opens record images that stay locked at home.
 
-Local libraries often give free access to Ancestry Library Edition, Fold3 or newspapers. Ask the person whether they have a card.
+## What each site allows
 
-**Then report once, in a short list:** each site, whether you are signed in, and what you could actually open on it. "Ancestry: signed in, images open. Fold3: signed in, asks to upgrade." Put it in `research/brief.md` with the date. It saves the next session an hour, and it tells the person exactly what to fix.
+| Site | What its terms say | So |
+|---|---|---|
+| MyHeritage ([terms](https://www.myheritage.com/FP/Company/legal-documents-viewer.php?type=terms_conditions&force_lang=EN), 2.6) | No AI tools, not even through the person's own account | They search there alone and tell you what the record says. Its free trial turns into a charge for a full year |
+| Matricula ([terms](https://data.matricula-online.eu/en/nutzungsbedingungen/), 7) | No AI agents. Pages are viewed one at a time, in its own viewer | They open and save the page. Then you read it |
+| Ancestry, Newspapers.com, Fold3, Find a Grave ([shared terms](https://www.ancestry.com/c/legal/termsandconditions), 12 May 2026) | AI agents are not named, but any method that goes beyond normal human use is barred | The person chooses, as below |
+| FamilySearch ([terms](https://www.familysearch.org/en/legal/terms), 1 September 2023) | No scraping and no bulk downloads | The person chooses, as below |
+
+**What to tell them, once:** "These sites do not clearly allow an AI at the keyboard, and it is your account. I can work slowly while you watch, or you can click and save while I read. Which do you prefer?"
+
+Find a Grave, Newspapers.com and Norway's Digitalarkivet also tell the web tools of Claude and ChatGPT to stay out, so never send your own fetch tool there. For any other site, read its terms on AI first.
+
+**When the person searches alone,** prepare it: the place, the book, the years, the spellings, and how to tell the right person from a namesake.
+
+## Saving a picture
+
+Use the site's own download button. The file lands in the Downloads folder. Move it to `records/` under a plain name, check that the right name, place and year are on it, and write its source at once.
+
+If a download does not arrive, do not press again. Chrome may be showing a box that you cannot see:
+- It may ask whether this site may download several files. Ask the person to press Allow.
+- It may ask where to save each file. Ask them to turn that off in Chrome under Settings, Downloads.
+
+**Their own photographs** go in `records/` too. Open the folder for them. `npm run images` cannot read HEIC, the format of many iPhones, so convert those to JPEG first.
+
+## Before the trial
+
+Ask: "Have you had an Ancestry trial before? Does your library card open Ancestry or newspapers? Would you rather watch me work, or click yourself? Which days in the next two weeks have a free hour?"
+
+If the library covers it, use that first. If they will click, plan fewer lookups a day, the best ones first.
 
 ## The 14-day plan
 
-One way to use it. Some families need no trial at all. A trial is two weeks, so do the free work first and start it when there is a list of things to look up.
+**Starting it.** The person does this on [Ancestry's page](https://www.ancestry.com/offers/freetrial). Choose **All Access, paid monthly**: 14 days free, then $61.99 a month. It includes Newspapers.com and Fold3. A six-month plan can carry a fee for leaving early. Each person gets one free trial.
 
-**Before the trial.** Interview, call the oldest relative, photograph what is in the house, and do a first pass on FamilySearch and Find a Grave. Write the open questions into `research/queue.md`.
+**Write day 1 and day 11 at the top of `research/brief.md`,** and ask them to set a reminder for day 11 on their phone now. The [terms](https://www.ancestry.com/c/legal/renewal-cancellation-terms) say to cancel at least two days before the trial ends, or it renews and is not refunded. So plan the work for 11 days, not 14.
 
-**Starting it.** The person does this. Choose **All Access, paid monthly**, not the six-month plan, which can carry a fee for leaving early. Each person gets one free trial.
+- **Days 1 to 3.** Every census for every household, then citizenship and passenger records. If you already know a town or parish in the old country, look in the Card Catalog for its church books.
+- **Days 4 to 7.** Newspapers: each ancestor, each spouse, each brother and sister, in each town.
+- **Days 8 to 10.** Fold3, wills, American church records, and whatever the first week opened up.
+- **Day 11.** Check that every record you cite is saved in `records/` with its full citation. Then the person decides. [Cancelling a trial ends the access at once](https://redir.ancestry.help/hc/en-us/articles/53933302779539-Ancestry-Free-Trials), so save first and cancel last: Account Settings, Membership.
 
-**Set a reminder for day 11.** The [terms](https://www.ancestry.com/c/legal/renewal-cancellation-terms) say to cancel at least two days before the trial ends, or it renews and is not refunded. Cancelling may end the access at once, so do not cancel on the first day.
-
-**Days 1 to 3.** Every census for every household, then citizenship and passenger records.
-**Days 4 to 7.** Newspapers: each ancestor, each spouse, each brother and sister, in each town.
-**Days 8 to 10.** Fold3, wills, church records, and whatever the first week opened up.
-**Day 11.** Check that every record you cite is saved in `records/` and has its full citation. Then the person decides whether to cancel.
-
-Save each image the moment you use it. A link to a paid page stops working when the trial does.
+Save each picture the moment you use it, because most links stop working with the trial. On Newspapers.com, clip each article you cite as well. A public clipping has its own link that relatives can open without paying.
 
 ## Worth ordering
 
-Some answers are only on paper. Suggest one or two at most, and only when the free routes are finished. Say what question it would settle and check the fee on the office's page.
+Ask early, because it can take weeks. Check the fee.
 
-- **A marriage or death certificate**, from the state or the county. Usually names the parents, mother's maiden name included. The best value there is.
-- **An SS-5**, the application for a Social Security number, [from the SSA](https://www.ssa.gov/foia/request.html). In the person's own words: birthplace, father, mother's maiden name.
-- **A citizenship or alien file**, from the [USCIS Genealogy Program](https://www.uscis.gov/records/genealogy). For immigrants of the 1900s. It can take months, and an index search comes first.
-- **A pension file**, from the [National Archives](https://www.archives.gov/veterans/military-service-records). Affidavits from neighbors, marriages, children.
-- **A church record**, from the parish itself. Write a kind, short email. Many answer for nothing.
+**The letter** gives one question, the names with their spellings, the place and parish, and a range of years, and asks the cost. If you do not know a child's first name, say so, or they may search only for your guess. The person sends it.
+
+- **A marriage or death certificate.** Look for a [free picture](sources.md#what-beginners-do-not-think-of) first.
+- **An SS-5**, the application for a Social Security number, [from the SSA](https://www.ssa.gov/foia/request.html). Search the [free index](https://www.familysearch.org/en/search/collection/5000016) first. Order the photocopy of the original form, not the computer extract, which can leave out the parents. Send proof that the parents have died, such as an obituary or a gravestone, or their names may be blacked out.
+- **A citizenship or alien file**, from the [USCIS Genealogy Program](https://www.uscis.gov/records/genealogy). It can take months, and an index search comes first.
+- **A pension file**, from the [National Archives](https://www.archives.gov/veterans/military-service-records). It names neighbors, marriages and children.
+- **A church record**, from the parish itself. Many answer for nothing.

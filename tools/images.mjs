@@ -11,11 +11,11 @@ import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 import tools from './assemble.cjs';
 
-const { originals, pictures } = tools;
+const { json, originals, pictures } = tools;
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const out = path.join(root, 'family', 'scans');
-const sources = JSON.parse(fs.readFileSync(path.join(root, 'family', 'sources.json'), 'utf8')).filter((s) => s.scan);
+const sources = json('family/sources.json').filter((s) => s.scan);
 fs.mkdirSync(out, { recursive: true });
 const clamp = (n, most) => Math.min(Math.max(0, n), most);
 

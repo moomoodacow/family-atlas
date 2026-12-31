@@ -9,7 +9,7 @@
    "amos",
    "josiah"
   ],
-  "note": "Amos, 49, widower, shipwright. Josiah, 12, scholar. No mother is in the house.",
+  "note": "Amos, 49, widower, shipwright. Josiah, 12, scholar. No mother is in the house. The clerk wrote “do” for ditto, the same as above.",
   "cite": "Invented. 1901 census of England and Wales, Whitby, folio 41, page 9, schedule 52. Read on the page image.",
   "url": "https://example.com/harlow-1901",
   "read": "image",
@@ -39,7 +39,9 @@
     0.568,
     2.4
    ]
-  ]
+  ],
+  "transcription": "Census of England and Wales, 1901. Church Street, Whitby\nName · Relation · Condition · Age · Occupation · Where born\nAmos Harlow · Head · Widower · 49 · Shipwright · Whitby\nAnn do · Daughter · Single · 16 · Dressmaker · do\nJosiah do · Son · [blank] · 12 · Scholar · do\nEllen do · Daughter · [blank] · 9 · do · do",
+  "transcriptionExcerpt": true
  },
  {
   "i": 2,
@@ -51,7 +53,7 @@
    "josiah"
   ],
   "note": "Josiah Harlow, 22, boatbuilder, last home Whitby, going to a cousin at Gloucester. He had 11 pounds.",
-  "cite": "Invented. Passenger list, Liverpool to Boston, arriving 23 April 1911, sheet 14, line 7. Read on the page image.",
+  "cite": "Invented. Passenger list, Liverpool to Boston, arriving 23 April 1911, sheet 14, line 9. Read on the page image.",
   "url": "https://example.com/passenger-1911",
   "read": "image",
   "scan": true,
@@ -74,7 +76,9 @@
     0.605,
     3
    ]
-  ]
+  ],
+  "transcription": "List of passengers. Liverpool to Boston, April 1911\nName · Age · Calling · Last home · Going to · Money\nJosiah Harlow · 22 · Boatbuilder · Whitby · Cousin, Gloucester · £11",
+  "transcriptionExcerpt": true
  },
  {
   "i": 3,
@@ -95,7 +99,8 @@
    0.32,
    1.25
   ],
-  "original": "example/natz_1918.jpg"
+  "original": "example/natz_1918.jpg",
+  "transcription": "Petition for naturalization, No. 2207\nMy name is Josiah Harlow.\nMy occupation is boatbuilder.\nI was born on the 12th day of February 1889 at Whitby, England.\nI arrived at the port of Boston on the 23rd day of April 1911.\nI am not married.\nSigned, Josiah Harlow\n4 March 1918"
  },
  {
   "i": 4,
@@ -123,8 +128,8 @@
    "edith",
    "walter"
   ],
-  "note": "Josiah, 41, boatbuilder, own shop. Edith, 37, born in England. Walter, 8.",
-  "cite": "Invented. 1930 census, Gloucester, Massachusetts, district 5-128, sheet 7A, lines 22 to 24. Read on the page image.",
+  "note": "Josiah, 41, boatbuilder. Edith, 37, born in England like him. Walter, 8, the only child in the house.",
+  "cite": "Invented. 1930 census, Gloucester, Massachusetts, district 5-128, sheet 7A, lines 7 to 9. Read on the page image.",
   "url": "https://example.com/census-1930",
   "read": "image",
   "scan": true,
@@ -133,7 +138,9 @@
    0.52,
    1.9
   ],
-  "original": "example/census_1930.jpg"
+  "original": "example/census_1930.jpg",
+  "transcription": "Fifteenth census of the United States, 1930. Gloucester, Essex County, Massachusetts\nName · Relation · Condition · Age · Occupation · Where born\nHarlow, Josiah · Head · M · 41 · Boatbuilder · England\n— Edith · Wife · M · 37 · none · England\n— Walter · Son · S · 8 · none · Massachusetts",
+  "transcriptionExcerpt": true
  },
  {
   "i": 6,
@@ -206,8 +213,8 @@
   "p": [
    "shigeru"
   ],
-  "note": "Okada Shigeru, 18, fisherman, of Mio village in Wakayama. He paid his own passage.",
-  "cite": "Invented. Passenger list, Yokohama to San Francisco, arriving 9 March 1907, sheet 3, line 18. Read on the page image.",
+  "note": "Okada Shigeru, 18, fisherman, of Mio in Wakayama. He had 52 dollars.",
+  "cite": "Invented. Passenger list, Yokohama to San Francisco, arriving 9 March 1907, sheet 3, line 8. Read on the page image.",
   "url": "https://example.com/okada-1907",
   "read": "image",
   "scan": true,
@@ -219,7 +226,9 @@
   "compare": [
    "register_okada"
   ],
-  "original": "example/okada_1907.jpg"
+  "original": "example/okada_1907.jpg",
+  "transcription": "List of alien passengers. Yokohama to San Francisco, March 1907\nName · Age · Calling · Last home · Going to · Money\nOkada Shigeru · 18 · Fisherman · Mio, Wakayama · San Francisco · $52",
+  "transcriptionExcerpt": true
  },
  {
   "i": 9,
@@ -246,8 +255,8 @@
    "hana",
    "kenji"
   ],
-  "note": "Shigeru, 51, boat owner. Hana, 42. Kenji, 20, mechanic, the only citizen of the three.",
-  "cite": "Invented. 1940 census, Monterey, California, district 27-31, sheet 11B, lines 60 to 62. Read on the page image.",
+  "note": "Shigeru, 51, boat owner. Hana, 42. Kenji, 20, mechanic, the only one of the three born in America.",
+  "cite": "Invented. 1940 census, Monterey, California, district 27-31, sheet 11B, lines 6 to 8. Read on the page image.",
   "url": "https://example.com/census-1940",
   "read": "image",
   "scan": true,
@@ -256,7 +265,9 @@
    0.5,
    1.9
   ],
-  "original": "example/census_1940.jpg"
+  "original": "example/census_1940.jpg",
+  "transcription": "Sixteenth census of the United States, 1940. Wharf Road, Monterey, California\nName · Relation · Condition · Age · Occupation · Where born\nOkada, Shigeru · Head · M · 51 · Boat owner · Japan\n— Hana · Wife · M · 42 · none · Japan\n— Kenji · Son · S · 20 · Mechanic · California",
+  "transcriptionExcerpt": true
  },
  {
   "i": 11,
@@ -269,7 +280,7 @@
    "hana",
    "kenji"
   ],
-  "note": "Three people and one number: from Monterey to the Salinas Assembly Center, then Poston.",
+  "note": "Three people and one number. They came from Monterey in July 1942, and only Kenji is marked as a citizen.",
   "cite": "Invented. Roster of the Colorado River camp at Poston, Arizona, entry for family 14207. Read on the page image.",
   "url": "https://example.com/poston-1942",
   "read": "image",
@@ -279,7 +290,9 @@
    0.5,
    1.7
   ],
-  "original": "example/poston_1942.jpg"
+  "original": "example/poston_1942.jpg",
+  "transcription": "Roster of families. Colorado River Relocation Center, Poston, Arizona\nFamily · Name · Sex · Born · Citizen · From · Entered\n14207 · OKADA, Shigeru · M · 1888 · no · Monterey · Jul 1942\n14207 · OKADA, Hana · F · 1897 · no · Monterey · Jul 1942\n14207 · OKADA, Kenji · M · 1919 · yes · Monterey · Jul 1942",
+  "transcriptionExcerpt": true
  },
  {
   "i": 12,
@@ -322,7 +335,7 @@
   "p": [
    "emile"
   ],
-  "note": "Born 16 August and baptized on the 17th. The fold hides both parents’ last names.",
+  "note": "Born 16 August and baptized on the 17th. The entry breaks off after the father’s first name.",
   "cite": "Invented. Baptisms of Saint-Hyacinthe, Québec, 1890, folio 63. Read on the page image.",
   "url": "https://example.com/baptism-1890",
   "read": "image",
@@ -332,10 +345,9 @@
    0.27,
    1.25
   ],
-  "transcription": "Le dix sept août mil huit cent quatre vingt dix, nous prêtre soussigné avons baptisé Émile, né hier, fils légitime de Joseph [the fold]",
-  "transcriptionExcerpt": true,
+  "transcription": "Baptêmes, 1890\nLe dix sept août mil huit cent quatre vingt dix, nous prêtre soussigné avons baptisé Émile, né hier, fils légitime de Joseph [the entry stops here]",
   "original": "example/baptism_1890.jpg",
-  "translation": "On the seventeenth of August eighteen hundred and ninety, we the undersigned priest baptized Émile, born yesterday, legitimate son of Joseph [the fold]"
+  "translation": "Baptisms, 1890\nOn the seventeenth of August eighteen hundred and ninety, we the undersigned priest baptized Émile, born yesterday, legitimate son of Joseph [the entry stops here]"
  },
  {
   "i": 15,

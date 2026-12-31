@@ -1,61 +1,72 @@
 # Family atlas
 
-Point your AI at this and it will help you find your family, prove who they were, and turn them into a private website your relatives will want to open.
+Paste one message into your AI. It asks about your family, searches the records with you, proves who your ancestors were, and builds a private website your relatives will want to open.
 
 ![The example atlas: a tree that fills the screen, and a life told beside its map and records](guide/example.jpg)
 
-It holds two things: a guide that teaches an AI how to research a family without fooling itself, and a finished site for it to fill in. The family in the pictures is invented.
-
-**It is a head start, not a rulebook.** Keep the design, change it, or have your AI build something completely different on top of the research. A book, a map, a wall chart: it is your family, so your way wins.
+The family in the picture is invented. **It is a head start, not a rulebook:** keep the design, change it, or make a book instead.
 
 ## Start
 
-**1. Get an AI that can use your browser and your files.** Either one works, on a paid plan:
+You need a Windows or Mac computer, Google Chrome and a paid Claude or ChatGPT plan. No code and no GitHub account needed.
 
-- [Claude desktop](https://claude.com/download), in the Code tab, with the [Claude in Chrome](https://support.claude.com/en/articles/12012173-getting-started-with-claude-in-chrome) extension.
-- [ChatGPT desktop](https://learn.chatgpt.com/docs/chrome-extension), in Codex, with its Chrome extension.
+**1. Install two things** and sign in to both with the same account: [Claude desktop](https://claude.com/download) and the [Claude in Chrome](https://support.claude.com/en/articles/12012173-getting-started-with-claude-in-chrome) extension. (Or [ChatGPT desktop](https://learn.chatgpt.com/docs/chrome-extension), using Codex, with its Chrome extension.)
 
-**2. Open a new empty folder in it and paste this:**
+**2. Open a new folder.** In Claude, click the **Code** tab. Under the message box choose **Local**, then **Open folder**, and make a new folder called Family atlas. In the same row, set the permission mode to **Auto**, so that it does not stop to ask you at every small step.
+
+**3. Paste this:**
 
 ```text
-Help me build my family's atlas. Use https://github.com/moomoodacow/family-atlas
-as a starting point and read its AGENTS.md first. It is a template, so where I want
-something different, go my way. Make me my own private copy, check that you can use
-my Chrome browser, tell me what to sign in to, then interview me.
+Help me build my family tree from real records, as a private website on this computer.
+I have never used a tool like this. Use plain words and do the technical parts yourself.
+
+Your guide is https://github.com/moomoodacow/family-atlas. Put its files straight into
+this folder, read AGENTS.md, and start with "The first ten minutes".
+
+Ask me a few questions at a time, and show me my tree as soon as it has names in it.
+Then connect to my Chrome, search the free records first, and tell me when Ancestry's
+free trial is worth starting. Where I want something different from the guide, go my way.
 ```
 
-**3. Answer its questions.** Have the names, dates and towns of your grandparents ready if you know them. A photo of the back of an old picture is worth more than you would think.
+It will download the guide, and may install Node, a free program that runs the site. If Windows asks, press Yes. You may have to close the app and open it once.
 
-You do the sign-ins, the payments and the "are you human" checks. The AI does the rest.
+**4. Answer its questions.** Guesses are fine, and so is "I don't know". You do the sign-ins, the payments and the "are you human" checks.
+
+**Another day,** open the same folder and type: carry on.
 
 ## What it costs
 
-Nothing, if you start with FamilySearch, which is free. If you want to go faster, Ancestry has a 14-day free trial of All Access, which also opens Newspapers.com and Fold3. It renews by itself at $61.99 a month, so cancel by day 11. [How to use the two weeks well](guide/setup.md#the-14-day-plan).
+Nothing beyond your [Claude](https://claude.com/pricing) or [ChatGPT](https://chatgpt.com/pricing) plan, if you stay with the free records. If you reach your plan's limit, nothing is lost: come back later and type: carry on.
+
+Ancestry's 14-day free trial of **All Access** also opens Newspapers.com and Fold3. It renews by itself at $61.99 a month, so [decide by day 11](guide/setup.md#the-14-day-plan).
 
 ## What you end up with
 
 - A tree that fills the screen, on a phone too.
 - A page for each life: dated moments, a map, and the record behind every sentence.
-- A map of everywhere they lived, a timeline, and a library of documents you can zoom into.
+- A map of everyone, with each side of the family in its own color, a timeline, and a library of documents, each shown whole with its words beside it.
 - The questions nobody has answered yet, each told as a trail of clues. Relatives love to solve these.
 - Colors and a mark that come from your own family's story.
 
-That is the version in the box. If you picture something else, say so at the start, and your AI can use the research and the records and build that instead.
-
-Your copy starts private. From there it is up to you: keep it on your computer, share a link with the family, or open it to the world.
+Only you can see it, until you choose to share it.
 
 ## Only have a normal chat window?
 
-It can still guide the research, and you do the clicking. Paste this:
+It can still guide the research, and you do the clicking. Turn on web search in the chat, then paste this:
 
 ```text
-Read https://raw.githubusercontent.com/moomoodacow/family-atlas/main/AGENTS.md and the
-guide files it links to. You cannot use my browser or my files, so tell me one search at
-a time what to look for and where, and I will paste back what I find. Interview me first.
+Read these three pages first:
+https://raw.githubusercontent.com/moomoodacow/family-atlas/main/AGENTS.md
+https://raw.githubusercontent.com/moomoodacow/family-atlas/main/guide/research.md
+https://raw.githubusercontent.com/moomoodacow/family-atlas/main/guide/sources.md
+Help me research my family with them. You cannot use my browser or my files, so ask me a
+few questions, then give me one search at a time: which site, what to type, what to look
+for. I will paste back what I find. End each day with a summary I can save and paste
+tomorrow.
 ```
 
 ## For the curious
 
-Plain files, no framework, nothing tracked. `npm install`, then `npm run dev` shows the example at http://localhost:4190. The code is [MIT](LICENSE). Maps are made with Natural Earth, flags are from [flag-icons](https://github.com/lipis/flag-icons), and the type is EB Garamond and DM Sans.
+Nothing is tracked. The code is [MIT](LICENSE). Maps are made with Natural Earth, flags are from [flag-icons](https://github.com/lipis/flag-icons), and the type is EB Garamond and DM Sans.
 
 Made by [Kevin Boyle](https://krboyle.com)

@@ -117,8 +117,6 @@ function timelinePage() {
 }
 
 function placesPage(person, slug, placeKey) {
-  const host = el("div", "world"), page = el("div", "places-page", host);
-  const map = chart(host);
   const everyone = dead();
   // Someone with no known place has no journey to follow, so the whole map is shown.
   if (person && !(everyone.includes(person) && lifeOf(person).some((r) => r.place))) person = null;
@@ -129,39 +127,68 @@ function placesPage(person, slug, placeKey) {
       if (!at.has(row.place)) at.set(row.place, []);
       at.get(row.place).push(row);
     }
+  if (!at.size) return nothingYet("Places", "A map will appear here as soon as a record names a place.");
+  const host = el("div", "world"), page = el("div", "places-page", host);
+  const map = chart(host);
   const steps = person ? lifeOf(person).filter((r) => r.place) : [];
+  // From the first place of each parent to the first place of their child. One proven link is enough to make a line strong.
+  const homeOf = (id) => lifeOf(id).find((r) => r.place)?.place, kinLines = new Map();
+  for (const id of everyone)
+    for (const child of childrenOf[id].filter((k) => everyone.includes(k))) {
+      const from = homeOf(id), to = homeOf(child), tone = toneOf(id), key = JSON.stringify([from, to, tone]);
+      if (from && to && from !== to) kinLines.set(key, { from, to, tone, sure: kinLines.get(key)?.sure || people[id].conf === "P" });
+    }
+  const whoIn = (rows) => unique(rows.map((r) => r.id));
+  const headcount = (rows, who = whoIn(rows)) => (who.length === 1 ? people[who[0]].name : who.length + " people");
+  function spanOf(rows) {
+    const years = rows.filter((r) => !r.undated).map((r) => r.y), first = Math.min(...years), latest = Math.max(...years);
+    return !years.length ? "Date unknown" : first + (first === latest ? "" : " to " + latest);
+  }
   let step = Math.max(0, steps.findIndex((r) => r.slug === slug)), chosen = null;
 
   const picker = el("select", "", new Option("Follow a life", ""), ...everyone.filter((id) => lifeOf(id).some((r) => r.place)).map((id) => new Option(people[id].name, id, false, id === person)));
   picker.setAttribute("aria-label", "Follow a life");
-  picker.hidden = !at.size;
   picker.onchange = () => go(picker.value ? "places-" + picker.value : "places");
   const sheet = el("section", "place-sheet");
   sheet.hidden = true;
   const zoomBy = (f) => map.fly({ ...map.view, s: Math.min(most(), map.view.s * f) }, 300);
   const most = () => 90;
-  const everywhere = () => at.size ? map.around(person ? unique(steps.map((r) => r.place)) : [...at.keys()], { pad: 0.72, most: most() }) : { x: 0, y: 0, s: 0 };
+  const everywhere = () => map.around(person ? unique(steps.map((r) => r.place)) : [...at.keys()], { pad: 0.72, most: most() });
   const whole = () => map.fly(everywhere());
   const title = person
     ? el("div", "world-title", kicker(position(person)), el("h1", "", people[person].name), button("Close this journey", () => go("places"), "round", icon("close")))
     : pageTitle("Places");
   page.append(title, el("div", "world-tools", picker,
-    el("div", "pill", button("Zoom out", () => zoomBy(1 / 1.8), "", icon("minus")), button("Show every place", whole, "", icon("fit")), button("Zoom in", () => zoomBy(1.8), "", icon("plus")))), sheet);
+    el("div", "pill", button("Zoom out", () => zoomBy(1 / 1.8), "", icon("minus")), button("Show every place", whole, "", icon("fit")), button("Zoom in", () => zoomBy(1.8), "", icon("plus")))),
+    sheet);
+  if (!person && branch === "both" && lines.length > 1) page.append(el("p", "sides", lines.map((l) => el("span", "tone" + toneOf(l.id), l.label + "’s line"))));
 
-  /** What is recorded at one spot, by year. */
+  /** What is recorded at one spot, by date. */
   function showPlaces(keys) {
     chosen = keys;
-    const rows = keys.flatMap((k) => at.get(k)).sort((a, b) => a.y - b.y);
+    const close = button("Close", () => {
+      sheet.hidden = true;
+      chosen = null;
+      map.paint();
+      map.pins.querySelector('[data-place="' + keys[0] + '"]')?.focus({ preventScroll: true });
+    }, "round", icon("close"));
+    const rows = keys.flatMap((k) => at.get(k));
+    byDate(rows);
     sheet.hidden = false;
     sheet.replaceChildren(
-      button("Close", () => ((sheet.hidden = true), (chosen = null), map.paint()), "round", icon("close")),
-      kicker(rows.length + (rows.length === 1 ? " entry" : " entries")), el("h2", "", placeFlag(keys[0]), keys.length === 1 ? placeName(keys[0]) : shortPlace(keys[0]) + " and nearby"),
+      close,
+      kicker(headcount(rows) + " · " + spanOf(rows)), el("h2", "", placeFlag(keys[0]), keys.length === 1 ? placeName(keys[0]) : shortPlace(keys[0]) + " and nearby"),
       el("ol", "", rows.map((r) => el("li", "", button("Open " + r.date + " in " + people[r.id].name + "’s life", () => go("person-" + r.id + "-" + r.slug), "place-row",
         el("time", "", r.date),
         el("span", "", el("strong", "", people[r.id].name), el("span", "", gist(r)), keys.length > 1 && el("small", "", shortPlace(r.place))),
         docs[r.lead].scan && image(docs[r.lead].thumb))))));
     sheet.scrollTop = 0;
     map.paint();
+    close.focus({ preventScroll: true });
+    if (!narrow.matches) return;
+    // On a phone the sheet covers the lower half, so the place moves to the middle of what is left above it.
+    const near = map.around(keys, { least: 26, pad: 0.4 }), s = Math.max(map.view.s, near.s);
+    map.fly({ x: near.x, y: near.y + (host.clientHeight - sheet.offsetTop) / 2 / s, s }, 400);
   }
 
   const strip = person && el("ol", "strip", steps.map((r, i) => {
@@ -191,16 +218,18 @@ function placesPage(person, slug, placeKey) {
   }
 
   map.paint = () => {
+    // The pins are drawn anew each time, so the one that holds the keyboard gets it back.
+    const held = document.activeElement?.closest(".pin")?.dataset.place;
     map.trail.replaceChildren();
     map.pins.replaceChildren();
     if (person)
       steps.forEach((r, i) => {
         if (i > step || !r.from || r.from === r.place) return;
-        dashes(map, r.from, r.place);
-        if (i < step) map.trail.lastChild.classList.add("past");
+        trace(map, r.from, r.place, i < step ? "past" : "");
       });
+    else for (const { from, to, tone, sure } of kinLines.values()) trace(map, from, to, "kin-line tone" + tone + (sure ? "" : " past"), 0.12 + 0.05 * tone);
     // Places too close to tap apart become one pin with a count.
-    const keys = person ? unique(steps.map((r) => r.place)) : [...at.keys()].sort((a, b) => at.get(b).length - at.get(a).length);
+    const keys = person ? unique(steps.map((r) => r.place)) : [...at.keys()].sort((a, b) => whoIn(at.get(b)).length - whoIn(at.get(a)).length);
     const groups = [];
     for (const k of keys) {
       const p = map.at(k), g = groups.find((g) => Math.hypot(g.p[0] - p[0], g.p[1] - p[1]) < 46);
@@ -212,29 +241,33 @@ function placesPage(person, slug, placeKey) {
       if (x < -60 || y < -60 || x > host.clientWidth + 60 || y > host.clientHeight + 60) continue;
       const rows = keys.flatMap((k) => (person ? steps.filter((r) => r.place === k) : at.get(k)));
       const name = shortPlace(keys[0]) + (keys.length > 1 ? " +" + (keys.length - 1) : "");
-      const years = rows.filter((r) => !r.undated).map((r) => r.y), first = Math.min(...years), latest = Math.max(...years);
-      const span = !years.length ? "Date unknown" : first + (first === latest ? "" : " to " + latest);
-      const b = button(name + ", " + rows.length + " entries, " + span, () => {
+      const who = whoIn(rows), tones = unique(who.map(toneOf)), under = (person ? "" : headcount(rows) + " · ") + spanOf(rows);
+      const b = button(name + ", " + under, () => {
         if (person) {
           const i = steps.findIndex((r, i) => i > step && keys.includes(r.place));
           return walk(i >= 0 ? i : steps.findIndex((r) => keys.includes(r.place)));
         }
+        if (who.length === 1) return go("person-" + who[0] + "-" + rows[0].slug);
         const closer = map.around(keys, { least: 8, pad: 0.45, most: most() });
         if (keys.length > 1 && closer.s > map.view.s * 1.25) map.fly(closer);
         else showPlaces(keys);
-      }, "pin", el("i", "", String(rows.length)), el("b", "", name, el("small", "", span)));
+      }, "pin" + (person || tones.length > 1 ? "" : " tone" + tones[0]), el("i", "", String(person ? rows.length : who.length)), el("b", "", name, el("small", "", under)));
       b.style.cssText = "left:" + x + "px;top:" + y + "px";
       b.dataset.place = keys[0];
       const current = person ? keys.includes(steps[step].place) : chosen && keys.some((k) => chosen.includes(k));
       b.classList.toggle("now", !!current);
-      // A label gives way when it would cover one already placed. The pin and its count stay.
-      const wide = 34 + name.length * 8, flip = x + wide > host.clientWidth - 8;
-      b.classList.toggle("flip", flip);
-      const box = flip ? [x - wide, y - 20, x - 19, y + 20] : [x + 19, y - 20, x + wide, y + 20];
-      const clash = taken.some((t) => box[0] < t[2] && box[2] > t[0] && box[1] < t[3] && box[3] > t[1]);
-      b.classList.toggle("quietly", clash && !current);
-      if (!clash) taken.push(box);
+      // A label goes to the right of its pin, or to the left, below or above it. With no free side, only the pin and its count stay.
+      const w = Math.max(name.length * 8, under.length * 6.4) + 15, onScreen = (l) => Math.max(6, Math.min(host.clientWidth - w - 6, l));
+      const [start, end] = [onScreen(x - 17), onScreen(x + 17 - w)];
+      const sides = [["right", x + 19, y - 20], ["left", x - 19 - w, y - 20], ["below", start, y + 30], ["below", end, y + 30], ["above", start, y - 62], ["above", end, y - 62]];
+      const free = sides.find(([, l, t]) => l > 4 && l + w < host.clientWidth - 4 && !taken.some((o) => l < o[2] && l + w > o[0] && t < o[3] && t + 40 > o[1]));
+      const [side, l, t] = free || sides[x + w > host.clientWidth - 24 ? 1 : 0];
+      b.classList.add(side);
+      b.style.setProperty("--shift", l - x + 17 + "px");
+      b.classList.toggle("quietly", !free && !current);
+      if (free) taken.push([l, t, l + w, t + 40]);
       map.pins.append(b);
+      if (keys.includes(held)) b.focus({ preventScroll: true });
     }
   };
   const here = (e) => {

@@ -59,7 +59,7 @@
     "src": [
      "census_1930"
     ],
-    "t": "At eight he could read and write and was at school. The house on the page is rented for 18 dollars a month.",
+    "t": "At eight he was the only one in the house who was born in America. Both his parents came from England.",
     "date": "9 April 1930",
     "place": "gloucester"
    },
@@ -130,7 +130,7 @@
    "place": "California",
    "country": "US"
   },
-  "lead": "Kenji was born beside the abalone sheds of Monterey. At 23 he was given a family number and put on a train to the desert.",
+  "lead": "Kenji was born beside the abalone sheds of Monterey. At 22 he was given a family number and put on a train to the desert.",
   "facts": [
    {
     "y": 1919,
@@ -150,7 +150,7 @@
     "src": [
      "census_1940"
     ],
-    "t": "He was 20 and worked as a boat mechanic. His parents could not become citizens under the law of the time.",
+    "t": "He was 20 and worked as a mechanic. His parents could not become citizens under the law of the time.",
     "date": "6 April 1940",
     "place": "monterey"
    },
@@ -267,7 +267,7 @@
     "src": [
      "harlow_1901"
     ],
-    "t": "At 16 she was a dressmaker and kept the house. A marriage record of hers could name the mother that Josiah’s page leaves out."
+    "t": "At 16 she was a dressmaker. A marriage record of hers could name the mother that Josiah’s page leaves out."
    },
    {
     "as": "Sister",
@@ -455,7 +455,7 @@
     "src": [
      "baptism_1890"
     ],
-    "t": "Émile was baptized the day after he was born. The priest wrote the parents’ names, but the ink has gone at the fold.",
+    "t": "Émile was baptized the day after he was born. The entry breaks off after his father’s first name, Joseph.",
     "date": "16 August 1890",
     "birth": true,
     "place": "sthyacinthe"

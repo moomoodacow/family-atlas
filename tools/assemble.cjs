@@ -6,7 +6,8 @@ const vm = require('node:vm');
 const assert = require('node:assert/strict');
 const root = path.resolve(__dirname, '..');
 const at = (...parts) => path.join(root, ...parts);
-const text = (f) => fs.readFileSync(at(f), 'utf8').replace(/\r\n/g, '\n');
+/** Some Windows tools start a file with a hidden mark, which JSON does not allow. */
+const text = (f) => fs.readFileSync(at(f), 'utf8').replace(/^\uFEFF/, '').replace(/\r\n/g, '\n');
 /** An error whose message is all there is to read. Where it was found in this file helps nobody. */
 const plain = (message) => Object.assign(new Error(message), { stack: message });
 const json = (f) => {
@@ -52,6 +53,17 @@ const READ = ['image', 'paper', 'index', 'web', 'tree', 'told', 'context'];
 const originals = (d) => [d.original].flat();
 const pictures = (d) => originals(d).map((_, n) => 'v' + d.i + (n ? '-' + (n + 1) : '') + '.jpg');
 const isList = Array.isArray, isText = (v) => typeof v === 'string' && v.trim() !== '';
+
+/** Each child with each known parent: how old the parent was at the birth, and how many years too late the birth came if the parent had died. A father can die before a birth. */
+function births(people) {
+  const byId = new Map(people.map((p) => [p.id, p])), of = (p, end) => p.facts?.find?.((f) => f[end] && !f.undated) || {};
+  return people.flatMap((child) => (isList(child.parents) ? child.parents : []).flatMap((id, place) => {
+    const parent = byId.get(id);
+    if (!parent) return [];
+    const born = of(child, 'birth'), died = of(parent, 'death'), mother = /mother/i.test(parent.as || (place ? 'mother' : 'father'));
+    return { child, parent, mother, born: born.y, died: died.y, age: born.y - of(parent, 'birth').y, late: born.y - died.y - (mother ? 0 : 1), exact: !born.about && !died.about };
+  }));
+}
 
 /** Everything that is wrong with the data, in plain words, all at once. An empty list means that it is sound. */
 function problems({ people, sources, atlas, brand }) {
@@ -104,7 +116,7 @@ function problems({ people, sources, atlas, brand }) {
   const past = (life) => /–(about )?\d{4}|died|buried/.test(life) || +/\d{4}/.exec(life)?.[0] < new Date().getFullYear() - 100;
 
   // The tree goes up from one person, so walking the parents must reach everyone. Two lines can meet, but nobody is their own ancestor.
-  const seen = new Set(), born = (p) => p?.facts?.find?.((f) => f.birth && !f.undated)?.y;
+  const seen = new Set();
   (function walk(id, line) {
     const of = line.length ? 'a parent of ' + line.at(-1) : 'the "start" of atlas.json';
     if (!byId.has(id)) return void out.push('There is no person "' + id + '", named as ' + of);
@@ -112,11 +124,12 @@ function problems({ people, sources, atlas, brand }) {
     seen.add(id);
     const p = byId.get(id), { parents } = p;
     if (!isList(parents) || !(parents.length === 0 || (parents.length === 2 && parents.some(Boolean)))) return void out.push(id + ': "parents" must be [] or exactly two, father first, with null for one not found');
-    for (const k of parents.filter(Boolean)) {
-      say(!(born(p) - born(byId.get(k)) < 12), id + ' was born in ' + born(p) + ' and the parent ' + k + ' in ' + born(byId.get(k)) + '. One of them is the wrong person');
-      walk(k, [...line, id]);
-    }
+    for (const k of parents.filter(Boolean)) walk(k, [...line, id]);
   })(atlas.start, []);
+  for (const { child, parent, mother, born, died, age, late, exact } of births(people)) {
+    say(!(age < 12), child.id + ' was born in ' + born + ' and the parent ' + parent.id + ' in ' + (born - age) + '. One of them is the wrong person');
+    say(!(late > 0 && exact), child.id + ' was born in ' + born + ' and the ' + (mother ? 'mother ' : 'father ') + parent.id + ' died in ' + died + '. One of them is the wrong person');
+  }
   for (const p of people) say(seen.has(p.id), p.id + ': not a direct ancestor of ' + atlas.start + '. Link them from a child\'s "parents", or take them out');
 
   for (const p of people) {
@@ -179,6 +192,7 @@ function problems({ people, sources, atlas, brand }) {
     say(!d.url || d.read !== 'told', where + ': something told at home has no link');
     say(d.url || d.scan || ['told', 'paper'].includes(d.read), where + ': give a "url" or a scan so that it can be checked. If you held the paper or stood at the stone, use "read": "paper"');
     say(!d.scan || (originals(d).length && originals(d).every(isText)), where + ': "scan" needs "original", the file name under records/, or a list of them for several pages');
+    say(!d.scan || d.read === 'context' || /\bphoto(graph)?s?\b|portrait/i.test(d.cat) || isText(d.transcription), where + ': the page is shown without its words. Type them in "transcription", or only the lines about this family with "transcriptionExcerpt": true. Only a photograph needs none');
     if (d.spots) list(d.spots, 'spots', where).forEach((s) => say(isList(s) && isText(s[0]) && [4, 5].includes(s.length) && s.slice(1).every(Number.isFinite) && (s[4] ?? 1) >= 1 && (s[4] ?? 1) <= originals(d).length, where + ': a spot is ["Label", across, down, zoom], and the page number when there are several pages'));
     for (const k of ['focus', 'detail']) say(!d[k] || (isList(d[k]) && d[k].length === 3 && d[k].every(Number.isFinite)), where + ': "' + k + '" is [across, down, zoom]');
     known(d.p, 'p', where);
@@ -227,6 +241,13 @@ function problems({ people, sources, atlas, brand }) {
     say(isList(p) && p.length === 4 && isText(p[0]) && Math.abs(p[1]) <= 180 && Math.abs(p[2]) <= 78 && (p[3] === null || flagFile(p[3])), 'place ' + k + ': write ["Name", longitude, latitude, "US"], with null when there is no country');
   const all = JSON.stringify({ people, sources, atlas });
   say(!/\b\d{3}[- ]\d{2}[- ]\d{4}\b/.test(all), 'Something looks like a Social Security number: ' + /.{0,25}\b\d{3}[- ]\d{2}[- ]\d{4}\b/.exec(all)?.[0].slice(0, 25) + '... Take it out');
+  // A record can name someone who is still living. A first name that an ancestor shares is left to the reader.
+  const gone = new Set(people.filter((p) => !p.living).flatMap((p) => [p, ...(isList(p.relatives) ? p.relatives : [])]).map((p) => String(p.name).split(' ')[0]));
+  for (const first of new Set(people.filter((p) => p.living && isText(p.name)).map((p) => p.name.split(' ')[0]))) {
+    const name = first.replace(/[\\^$.*+?()[\]{}|/]/g, '\\$&');
+    const told = !gone.has(first) && new RegExp('(?<!\\p{L})' + name + '(\\]\\(\\w+\\))?( \\p{Lu}[\\p{L}.’\'-]*){0,3}[ ,(]+(is |was )?(born|aged?)(?!\\p{L})', 'u').exec(all);
+    say(!told, 'A living person is a name and nothing else, but a text says "' + told?.[0] + '". Take out the age or the birth, and in a transcription the whole line');
+  }
   return [...new Set(out)];
 }
 function check(data) {
@@ -268,4 +289,4 @@ function assemble(data = load()) {
     }
   return { files, counts: [people.length, sources.length, scans.length] };
 }
-module.exports = { assemble, check, problems, load, at, json, originals, pictures };
+module.exports = { assemble, births, check, problems, load, at, json, originals, pictures };

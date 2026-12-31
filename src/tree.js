@@ -26,7 +26,9 @@ function treePage() {
   wall.setAttribute("role", "group");
   wall.setAttribute("aria-label", "The family tree. Each course to the right is one generation older.");
   // The person at the start, the parents and the grandparents have set widths. Every older course shares the rest.
-  const wide = ["--root", "--parents", "--grandparents"].slice(both ? 0 : 1).map((n) => "minmax(0,var(" + n + "))");
+  const wide = ["--root", "--parents", "--grandparents"].slice(both ? 0 : 1).slice(0, courses).map((n) => "minmax(0,var(" + n + "))");
+  // A young tree has no older course to share the rest, so its last one takes it.
+  if (courses === wide.length) wide[courses - 1] = "minmax(0,1fr)";
   wall.style.gridTemplateColumns = wide.join(" ") + (courses > wide.length ? " repeat(" + (courses - wide.length) + ",minmax(0,1.06fr))" : "");
   wall.style.gridTemplateRows = heights.map((n) => "minmax(11px," + n + "fr)").join(" ");
   wall.style.setProperty("--older", Math.max(0, courses - (both ? 3 : 2)));
@@ -34,7 +36,7 @@ function treePage() {
     let cell;
     if (id) {
       const p = people[id], o = origin(id), told = stories.some((s) => s.person === id);
-      const [first, surname] = splitName(p), given = p.living ? firstName(id) : first, family = p.living ? "" : p.married ? "(" + surname + ")" : surname, when = p.living ? "" : years(p.life);
+      const [first, surname] = splitName(p), given = p.living ? firstName(id) : first, family = p.living ? "" : p.married && surname ? "(" + surname + ")" : surname, when = p.living ? "" : years(p.life);
       const label = [p.living ? given : p.name, p.married && "maiden name not found", position(id), p.life, o?.says, told && "Has a story"].filter(Boolean).join(". ");
       cell = button(label, () => go(id === open.person ? "" : pathOf(id)),
         "cell tone" + (depth || !both ? tone : " root") + (!last && [1, 2].includes(depth + !both) ? " stand" : last ? " end" : ""),

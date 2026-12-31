@@ -27,6 +27,11 @@ const lineages = (id) =>
   (id === atlas.start ? [[id]] : childrenOf[id].flatMap((k) => lineages(k).map((line) => [...line, id]))).sort((a, b) => a.length - b.length);
 const lineage = (id) => lineages(id)[0];
 const sideOf = (id) => lineage(id)[1] || null;
+/** Which of the two colors of the tree a person has: 0, 1, or -1 for the person at the start. */
+function toneOf(id) {
+  const side = branch === "both" ? sideOf(id) : branch;
+  return side ? people[atlas.start].parents.indexOf(side) : -1;
+}
 const firstName = (id) => people[id].name.split(" ")[0];
 
 /** Mother or father of the next person in. people.json lists the father first, and `as` gives another word: "mother" for a second mother, "adoptive father". */
@@ -43,7 +48,10 @@ function position(id) {
   const grades = chain.map((k) => people[k].conf);
   const doubt = grades.some((c) => "UF".includes(c)) ? "possible " : grades.includes("B") ? "probable " : "";
   const step = ["", "", "grand", "great-grand", "great-great-grand"][depth] ?? (depth === 5 ? "3rd" : depth - 2 + "th") + " great-grand";
-  return firstName(atlas.start) + "’s " + doubt + step + roleOf(id);
+  const role = roleOf(id), [, kind, parent] = /^(.*?)(father|mother|parent)$/i.exec(role) || [];
+  // "Guardian" has no older form, so it is said of the child. "Adoptive" goes before the whole step: adoptive great-grandfather.
+  if (!parent && depth > 1) return firstName(chain[depth - 2]) + "’s " + doubt + role;
+  return firstName(atlas.start) + "’s " + doubt + (depth > 1 ? kind.replace(/^step$/i, "$&-") + step + parent : role);
 }
 
 /** Text in the data can link a person, [Amos](amos), and nothing else. */
@@ -139,7 +147,10 @@ function moments(ids) {
       groups.get(key).rows.push(row);
     }
   for (const g of groups.values()) g.rows.sort((a, b) => !!b.story - !!a.story);
-  return [...groups.values()].sort((a, b) => a.y - b.y);
+  const all = [...groups.values()], day = (r) => dayOf(r.date) || Infinity;
+  for (const g of all) g.date = g.rows.reduce((a, b) => (day(b) < day(a) ? b : a)).date;
+  byDate(all);
+  return all;
 }
 /** Stories told in someone else's life that rest on the same page. */
 const toldElsewhere = (row) =>

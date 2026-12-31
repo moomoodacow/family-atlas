@@ -148,6 +148,8 @@ function lifePanel(id, slug) {
       document.fonts.ready.then(() => scroller.scrollTop === landed && jump(i, false));
     }
     track();
+    // The map and the record beside a short life make it taller, so only now is there room to go back to the same place.
+    if (y != null) scroller.scrollTop = y;
     const target = i >= 0 ? nodes[i].querySelector("h2, .passage-body") : title;
     target.tabIndex = -1;
     target.focus({ preventScroll: true });

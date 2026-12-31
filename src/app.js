@@ -49,13 +49,18 @@ const scrollers = () => ({ back: back.firstChild?.scrollTop || 0, front: front.f
 function go(path) {
   $("view").open && $("view").close();
   $("modal").open && $("modal").close();
-  history.replaceState(scrollers(), "");
-  if (path !== pathNow()) history.pushState(null, "", path ? "#" + path : location.pathname);
+  if (over === null) history.replaceState(scrollers(), "");
+  // From a record, the new page takes the place of the record in the history.
+  if (over !== null || path !== pathNow()) history[over === null ? "pushState" : "replaceState"](null, "", path ? "#" + path : location.pathname);
+  over = null;
   render();
 }
+/** What was pressed to open a life. The keyboard goes back to it when the life closes. */
+let opener = null;
 /** Draw what the address says. The page behind a life stays as it was. */
 function render(fresh = false) {
-  const to = route(pathNow()), saved = history.state;
+  const to = route(pathNow()), saved = history.state, was = open.person;
+  if (to.person && !was) opener = document.activeElement;
   if (to.person && !inLine(to.person)) {
     branch = "both";
     open.page = "";
@@ -86,7 +91,11 @@ function render(fresh = false) {
     front.replaceChildren(button("Close this life", closeLife, "round life-close", icon("close")), life);
     front.prepend(life);
     life.arrive(saved?.front);
-  } else front.replaceChildren();
+  } else {
+    front.replaceChildren();
+    if (was && document.activeElement === document.body)
+      (back.contains(opener) ? opener : back.querySelector('[data-person="' + was + '"]'))?.focus({ preventScroll: true });
+  }
   if (to.record) openRecord(to.record, D.map((d) => d.id));
   for (const b of rail.querySelectorAll(".tab"))
     if (b.dataset.page === behind.page) b.setAttribute("aria-current", "page");
@@ -95,15 +104,19 @@ function render(fresh = false) {
 }
 const closeLife = () => go(route.base);
 window.addEventListener("popstate", () => {
+  const under = over;
+  over = null;
   $("view").open && $("view").close();
   $("modal").open && $("modal").close();
-  render();
+  // Back from a record: the page under it never went away.
+  if (under !== pathNow()) render();
 });
 $("view").addEventListener("close", () => {
   ticket++;
   reading = null;
   if (pathNow().startsWith("record-")) history.replaceState(scrollers(), "", "#documents");
   stopScan();
+  if (over !== null) history.back();
 });
 for (const id of ["view", "modal"]) $(id).addEventListener("click", (e) => e.target === $(id) && $(id).close());
 window.addEventListener("keydown", (e) => {

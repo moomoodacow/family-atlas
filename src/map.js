@@ -130,11 +130,12 @@ const dot = (x, y, cls = "") => {
   n.style.cssText = "left:" + x + "px;top:" + y + "px";
   return n;
 };
-function dashes(map, a, b, bend = 0.12) {
+/** A curve from one place to another: dashed between two records of one life, solid with the class "kin-line". */
+function trace(map, a, b, cls = "", bend = 0.12) {
   const [x1, y1] = map.at(a), [x2, y2] = map.at(b);
   const mx = (x1 + x2) / 2 + (y2 - y1) * bend, my = (y1 + y2) / 2 - Math.abs(x2 - x1) * bend;
   const d = "M" + [x1, y1] + "Q" + [mx, my] + " " + [x2, y2];
-  map.trail.append(svgNode("path", { d, class: "under" }), svgNode("path", { d }));
+  map.trail.append(svgNode("path", { d, class: "under " + cls }), svgNode("path", { d, class: cls }));
 }
 /** The small map beside a passage. It moves as the story does. */
 function storyMap() {
@@ -151,7 +152,7 @@ function storyMap() {
     const apart = now.from && Math.hypot(...map.at(now.from).map((n, i) => n - map.at(place)[i])) > 26;
     const from = apart ? now.from : null;
     if (from) {
-      dashes(map, from, place);
+      trace(map, from, place);
       map.pins.append(dot(...map.at(from), "from"));
     }
     map.pins.append(dot(...map.at(place)));

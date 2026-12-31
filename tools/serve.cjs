@@ -20,8 +20,12 @@ const server = http.createServer((req, res) => {
   res.setHeader('Content-Type', types[name.split('.').pop()]).end(files.get(name));
 });
 if (require.main === module) {
-  const port = Number(process.env.PORT || 4190);
-  server.listen(port, '127.0.0.1', () => console.log('Preview at http://127.0.0.1:' + port + '/'));
+  // A preview may be open already, so the next free port is used.
+  let port = Number(process.env.PORT || 4190);
+  server.on('error', (e) => {
+    if (e.code !== 'EADDRINUSE') throw e;
+    server.listen(++port, '127.0.0.1');
+  }).on('listening', () => console.log('Preview at http://127.0.0.1:' + port + '/')).listen(port, '127.0.0.1');
 }
 /** The tests can show another family than the one in the folder. */
 module.exports = { server, show: (other) => ((data = other), (files = null)) };

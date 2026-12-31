@@ -157,7 +157,7 @@ async function share(path, title) {
   if (narrow.matches && navigator.share) return navigator.share({ title, url }).catch(() => {});
   try {
     await navigator.clipboard.writeText(url);
-    toast("Link copied. Anyone you send it to can open it.");
+    toast(/^(localhost|127\..*|)$/.test(location.hostname) ? "Link copied. It opens on this computer only." : "Link copied. Anyone you send it to can open it.");
   } catch {
     openModal("Copy this link", el("h2", "", "Copy this link"), Object.assign(el("input"), { value: url, readOnly: true }));
     $("modal").querySelector("input").select();
